@@ -1,181 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SwayamNashik - Simple, Easy and Straight Lessons for Life</title>
+    <title>Swayam – Simple, Easy & Straight Lessons for Life</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* CSS Variables */
         :root {
-            --saffron: #ff8c2a;
-            --saffron-light: #ffa959;
-            --saffron-dark: #e67a1a;
-            --green: #1b8c40;
-            --green-light: #2da853;
-            --green-dark: #157533;
-            --white: #ffffff;
-            --beige: #f9f7f3;
-            --light-gray: #f5f5f5;
-            --gray: #e0e0e0;
-            --dark-gray: #757575;
-            --dark: #333333;
-            --text: #444444;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
-            --radius: 12px;
-            --radius-sm: 8px;
-            --transition: all 0.3s ease;
-            --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23ff8c2a' stroke-width='0.5' stroke-opacity='0.1' d='M50,20 C60,15 70,15 80,20 C85,30 85,40 80,50 C70,55 60,55 50,50 C40,55 30,55 20,50 C15,40 15,30 20,20 C30,15 40,15 50,20 Z M50,30 C55,27 60,27 65,30 C67,35 67,40 65,45 C60,47 55,47 50,45 C45,47 40,47 35,45 C33,40 33,35 35,30 C40,27 45,27 50,30 Z'/%3E%3C/svg%3E");
+            --saffron: #FF9933;
+            --saffron-light: #FFB366;
+            --saffron-soft: #FFE4CC;
+            --green: #138808;
+            --green-light: #4CAF50;
+            --green-soft: #E8F5E9;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --gray-light: #F0F0F0;
+            --gray: #888888;
+            --gray-dark: #333333;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23FFE4CC' d='M50 15c-10 0-18 7-18 15 0 5 3 9 7 12-2 2-3 5-3 8 0 6 5 11 11 11s11-5 11-11c0-3-1-6-3-8 4-3 7-7 7-12 0-8-8-15-18-15z'/%3E%3C/svg%3E");
         }
-
-        /* Reset & Base Styles */
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            transition: all 0.3s ease;
         }
-
+        
         body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text);
-            background-color: var(--beige);
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--off-white);
+            color: var(--gray-dark);
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        .devanagari {
-            font-family: 'Noto Sans', 'Poppins', sans-serif;
+        
+        /* Language-specific font classes */
+        .lang-hi, .lang-mr {
+            font-family: 'Noto Sans Devanagari', sans-serif;
         }
-
-        h1, h2, h3, h4 {
-            color: var(--dark);
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        h2 {
-            font-size: 2.2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        p {
-            margin-bottom: 1.2rem;
-            font-size: 1.05rem;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--green);
-            transition: var(--transition);
-        }
-
-        a:hover {
-            color: var(--green-dark);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
+        
         /* Language Switcher */
-        .lang-switcher {
+        .language-switcher {
             position: fixed;
-            top: 100px;
+            top: 20px;
             right: 20px;
             z-index: 1000;
-            background: var(--white);
-            border-radius: 25px;
-            box-shadow: var(--shadow);
-            padding: 10px;
+            background-color: var(--white);
+            border-radius: 30px;
+            box-shadow: 0 4px 12px var(--shadow);
             display: flex;
-            gap: 5px;
-            border: 1px solid var(--gray);
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
         }
-
-        .lang-btn {
+        
+        .language-switcher button {
             padding: 8px 16px;
+            background: none;
             border: none;
-            background: transparent;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .lang-btn.active {
-            background: var(--saffron);
-            color: var(--white);
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: var(--light-gray);
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
-            color: var(--white);
-            border: none;
-            border-radius: 50px;
             font-weight: 600;
-            font-size: 1rem;
             cursor: pointer;
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-hover);
-            background: linear-gradient(135deg, var(--saffron-dark), var(--saffron));
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--green);
-            border: 2px solid var(--green);
-        }
-
-        .btn-secondary:hover {
-            background: var(--green);
-            color: var(--white);
-        }
-
-        .btn-small {
-            padding: 8px 20px;
             font-size: 0.9rem;
         }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--green), var(--green-dark));
+        
+        .language-switcher button.active {
+            background-color: var(--saffron);
+            color: var(--white);
         }
-
-        .btn-success:hover {
-            background: linear-gradient(135deg, var(--green-dark), var(--green));
+        
+        .language-switcher button:hover:not(.active) {
+            background-color: var(--gray-light);
         }
-
-        /* Background Pattern */
-        .lotus-bg {
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+        
+        .logo span {
+            color: var(--saffron);
+        }
+        
+        .lotus-icon {
+            color: var(--saffron);
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--gray-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        nav a:hover {
+            color: var(--saffron);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--green);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--saffron-soft) 0%, var(--green-soft) 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
@@ -183,615 +158,795 @@
             height: 100%;
             background-image: var(--lotus);
             background-size: 300px;
-            background-repeat: repeat;
-            opacity: 0.05;
+            opacity: 0.15;
             pointer-events: none;
-            z-index: 0;
         }
-
-        /* Header */
-        header {
-            background-color: var(--white);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            color: var(--saffron);
-            font-size: 2rem;
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-main {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--green);
-            line-height: 1.2;
-        }
-
-        .logo-tagline {
-            font-size: 0.85rem;
-            color: var(--dark-gray);
-            font-weight: 400;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--dark);
-            font-weight: 500;
-            position: relative;
-            padding: 5px 0;
-        }
-
-        nav a:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--saffron);
-            transition: var(--transition);
-        }
-
-        nav a:hover:after {
-            width: 100%;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--dark);
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 140px 0 100px;
-            background: linear-gradient(135deg, rgba(255, 140, 42, 0.05) 0%, rgba(27, 140, 64, 0.05) 100%);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
+        
         .hero-content {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
         }
-
+        
         .hero h1 {
-            color: var(--green);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--gray-dark);
             line-height: 1.2;
         }
-
-        .hero-subtitle {
+        
+        .hero p {
             font-size: 1.2rem;
-            color: var(--text);
+            color: var(--gray-dark);
+            margin-bottom: 30px;
             max-width: 700px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
+            margin-left: auto;
+            margin-right: auto;
         }
-
+        
         .hero-buttons {
             display: flex;
-            gap: 20px;
             justify-content: center;
-            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
         }
-
-        /* Sections */
-        .section {
-            padding: 100px 0;
-            position: relative;
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-
-        .section-light {
-            background-color: var(--white);
+        
+        .btn-primary {
+            background-color: var(--saffron);
+            color: var(--white);
         }
-
-        .section-beige {
-            background-color: var(--beige);
+        
+        .btn-primary:hover {
+            background-color: var(--saffron-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 153, 51, 0.3);
         }
-
-        /* Cards */
-        .card {
-            background-color: var(--white);
-            border-radius: var(--radius);
-            padding: 30px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            height: 100%;
-            position: relative;
-            border-top: 4px solid var(--saffron);
+        
+        .btn-secondary {
+            background-color: var(--green);
+            color: var(--white);
         }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
+        
+        .btn-secondary:hover {
+            background-color: var(--green-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(19, 136, 8, 0.3);
         }
-
-        .card-green {
-            border-top-color: var(--green);
+        
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
         }
-
-        /* Steps Section */
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .step {
+        
+        .section-title {
             text-align: center;
+            margin-bottom: 50px;
         }
-
-        .step-number {
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--green);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--saffron);
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* What is Swayam */
+        .about-swayam {
+            background-color: var(--white);
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text {
+            padding-right: 20px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--saffron);
+            margin-bottom: 20px;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            background-color: var(--saffron-soft);
+            color: var(--saffron);
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, var(--saffron), var(--green));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
-            font-weight: 600;
             font-size: 1.2rem;
-            margin: 0 auto 20px;
+            flex-shrink: 0;
         }
-
-        /* Content Filter */
-        .filter-tabs {
+        
+        /* Trust Building Section */
+        .trust-section {
+            background-color: var(--green-soft);
+            padding: 80px 20px;
+        }
+        
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .trust-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .trust-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .step-number {
+            background-color: var(--saffron);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            font-size: 1.3rem;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+        
+        /* Categories */
+        .categories {
+            background-color: var(--off-white);
+        }
+        
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-medium);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--saffron);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.3rem;
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+        
+        /* Content Showcase */
+        .content-showcase {
+            background-color: var(--white);
+        }
+        
+        .content-tabs {
             display: flex;
             justify-content: center;
             gap: 10px;
             margin-bottom: 40px;
             flex-wrap: wrap;
         }
-
-        .filter-tab {
-            padding: 12px 24px;
-            background-color: var(--light-gray);
-            border-radius: var(--radius-sm);
+        
+        .tab-btn {
+            padding: 10px 25px;
+            background-color: var(--gray-light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
             cursor: pointer;
-            font-weight: 500;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
-
-        .filter-tab.active {
+        
+        .tab-btn.active {
             background-color: var(--saffron);
             color: var(--white);
         }
-
-        .filter-tab:hover:not(.active) {
-            background-color: var(--gray);
-        }
-
-        /* Content Grid */
-        .content-grid {
+        
+        .content-cards {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 30px;
         }
-
+        
         .content-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .content-type {
-            display: inline-block;
-            padding: 6px 12px;
-            background-color: rgba(27, 140, 64, 0.1);
-            color: var(--green);
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            align-self: flex-start;
-        }
-
-        .content-type.audio {
-            background-color: rgba(255, 140, 42, 0.1);
-            color: var(--saffron-dark);
-        }
-
-        .content-type.video {
-            background-color: rgba(66, 133, 244, 0.1);
-            color: #4285f4;
-        }
-
-        .approved-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background-color: rgba(27, 140, 64, 0.1);
-            color: var(--green);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            margin-top: 10px;
-        }
-
-        /* Categories */
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .category-card {
-            padding: 25px;
-            border-radius: var(--radius);
-            text-align: center;
-            transition: var(--transition);
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .category-card:hover {
-            border-color: var(--saffron);
-            transform: translateY(-5px);
-        }
-
-        .category-card.saffron {
-            background: linear-gradient(135deg, rgba(255, 140, 42, 0.1), rgba(255, 140, 42, 0.05));
-        }
-
-        .category-card.green {
-            background: linear-gradient(135deg, rgba(27, 140, 64, 0.1), rgba(27, 140, 64, 0.05));
-        }
-
-        .category-icon {
-            font-size: 2.5rem;
-            color: var(--saffron);
-            margin-bottom: 15px;
-        }
-
-        .category-card.green .category-icon {
-            color: var(--green);
-        }
-
-        /* Admin Control Section */
-        .admin-control {
-            background: linear-gradient(135deg, var(--green), var(--green-dark));
-            border-radius: var(--radius);
-            padding: 60px;
-            color: var(--white);
-            text-align: center;
-            margin: 60px auto;
-            max-width: 900px;
-            position: relative;
+            background-color: var(--off-white);
+            border-radius: 15px;
             overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
         }
-
-        /* User Submission Modal */
-        .modal-overlay {
+        
+        .content-type {
+            padding: 20px;
+            background-color: var(--saffron-soft);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--saffron);
+            font-weight: 600;
+        }
+        
+        .content-details {
+            padding: 25px;
+        }
+        
+        .content-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--green);
+        }
+        
+        .admin-badge {
+            display: inline-block;
+            background-color: var(--green-soft);
+            color: var(--green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* Stories */
+        .stories {
+            background-color: var(--off-white);
+        }
+        
+        .stories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .story-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .story-img {
+            height: 200px;
+            background-color: var(--saffron-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--saffron);
+        }
+        
+        .story-content {
+            padding: 25px;
+        }
+        
+        .story-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--green);
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--saffron);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.5);
-            display: none;
-            justify-content: center;
+            z-index: 2000;
             align-items: center;
-            z-index: 1001;
+            justify-content: center;
+            padding: 20px;
         }
-
-        .modal {
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
             background-color: var(--white);
-            border-radius: var(--radius);
-            padding: 40px;
-            width: 90%;
+            border-radius: 20px;
+            width: 100%;
             max-width: 600px;
             max-height: 90vh;
             overflow-y: auto;
-            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
         }
-
+        
+        .modal-header {
+            padding: 25px;
+            background-color: var(--green);
+            color: var(--white);
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+        
         .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 20px;
             background: none;
             border: none;
+            color: var(--white);
             font-size: 1.5rem;
             cursor: pointer;
-            color: var(--dark-gray);
         }
-
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .form-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--gray-light);
+            padding-bottom: 10px;
+        }
+        
+        .form-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-tab.active {
+            background-color: var(--saffron-soft);
+            color: var(--saffron);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
-
+        
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--dark);
+            font-weight: 600;
+            color: var(--gray-dark);
         }
-
+        
         .form-control {
             width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--gray);
-            border-radius: var(--radius-sm);
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
             font-family: inherit;
             font-size: 1rem;
-            transition: var(--transition);
         }
-
+        
         .form-control:focus {
             outline: none;
             border-color: var(--saffron);
-            box-shadow: 0 0 0 3px rgba(255, 140, 42, 0.1);
         }
-
-        .format-selector {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .format-option {
-            flex: 1;
-            padding: 15px;
-            border: 2px solid var(--gray);
-            border-radius: var(--radius-sm);
+        
+        .upload-area {
+            border: 2px dashed var(--gray-light);
+            border-radius: 15px;
+            padding: 40px 20px;
             text-align: center;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
-
-        .format-option.selected {
+        
+        .upload-area:hover {
             border-color: var(--saffron);
-            background-color: rgba(255, 140, 42, 0.05);
+            background-color: var(--saffron-soft);
         }
-
-        /* Dashboard */
-        .dashboard {
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--saffron);
+            margin-bottom: 15px;
+        }
+        
+        .user-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-card {
+            background-color: var(--off-white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .dashboard-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--green);
+        }
+        
+        .status-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--saffron);
+        }
+        
+        /* Admin Dashboard Styles */
+        .admin-container {
             display: flex;
-            min-height: 600px;
+            min-height: 100vh;
         }
-
-        .sidebar {
+        
+        .admin-sidebar {
             width: 250px;
-            background-color: var(--white);
-            border-right: 1px solid var(--gray);
-            padding: 30px 0;
+            background-color: var(--green);
+            color: var(--white);
+            padding: 30px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
         }
-
-        .sidebar-nav {
+        
+        .admin-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .admin-logo span {
+            color: var(--saffron-light);
+        }
+        
+        .admin-nav {
             list-style: none;
         }
-
-        .sidebar-nav li {
-            margin-bottom: 5px;
+        
+        .admin-nav li {
+            margin-bottom: 10px;
         }
-
-        .sidebar-nav a {
-            display: block;
-            padding: 15px 30px;
-            color: var(--dark);
-            transition: var(--transition);
+        
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
         }
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background-color: rgba(255, 140, 42, 0.1);
-            color: var(--saffron);
-            border-right: 3px solid var(--saffron);
+        
+        .admin-nav a:hover, .admin-nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
         }
-
-        .main-content {
+        
+        .admin-main {
             flex: 1;
             padding: 30px;
-            background-color: var(--beige);
+            background-color: var(--off-white);
         }
-
-        .stats-grid {
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .admin-header h1 {
+            color: var(--green);
+            font-size: 1.8rem;
+        }
+        
+        .admin-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin-bottom: 40px;
         }
-
+        
         .stat-card {
             background-color: var(--white);
-            border-radius: var(--radius);
             padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
             text-align: center;
-            box-shadow: var(--shadow);
         }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
+        
+        .stat-card h3 {
+            font-size: 1.2rem;
             color: var(--green);
             margin-bottom: 10px;
         }
-
-        /* Tables */
-        .table-container {
-            background-color: var(--white);
-            border-radius: var(--radius);
-            padding: 25px;
-            box-shadow: var(--shadow);
-            overflow-x: auto;
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--saffron);
         }
-
-        table {
+        
+        .admin-table-container {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .admin-table {
             width: 100%;
             border-collapse: collapse;
         }
-
-        th {
+        
+        .admin-table th {
+            background-color: var(--green-soft);
+            color: var(--green);
+            padding: 15px;
             text-align: left;
-            padding: 15px;
-            background-color: var(--light-gray);
-            color: var(--dark);
             font-weight: 600;
-            border-bottom: 2px solid var(--gray);
         }
-
-        td {
+        
+        .admin-table td {
             padding: 15px;
-            border-bottom: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray-light);
         }
-
-        tr:hover {
-            background-color: rgba(255, 140, 42, 0.05);
+        
+        .admin-table tr:hover {
+            background-color: var(--off-white);
         }
-
+        
         .status-badge {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .status-pending {
-            background-color: rgba(255, 193, 7, 0.1);
-            color: #f57c00;
-        }
-
-        .status-approved {
-            background-color: rgba(27, 140, 64, 0.1);
-            color: var(--green);
-        }
-
-        .status-rejected {
-            background-color: rgba(244, 67, 54, 0.1);
-            color: #f44336;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .empty-icon {
-            font-size: 4rem;
-            color: var(--gray);
-            margin-bottom: 20px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 80px 0 40px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 50px;
-            margin-bottom: 50px;
-        }
-
-        .footer-heading {
-            color: var(--white);
-            font-size: 1.2rem;
-            margin-bottom: 25px;
+            font-size: 0.8rem;
             font-weight: 600;
         }
-
-        .footer-links {
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: var(--green-soft);
+            color: var(--green);
+        }
+        
+        .status-rejected {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-approve {
+            background-color: var(--green);
+            color: var(--white);
+        }
+        
+        .action-reject {
+            background-color: #DC3545;
+            color: var(--white);
+        }
+        
+        .action-view {
+            background-color: var(--saffron);
+            color: var(--white);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-dark);
+            color: var(--white);
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--saffron);
+        }
+        
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--saffron-light);
+        }
+        
+        .footer-links ul {
             list-style: none;
         }
-
+        
         .footer-links li {
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
-
+        
         .footer-links a {
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--gray-light);
+            text-decoration: none;
         }
-
+        
         .footer-links a:hover {
             color: var(--saffron);
-            padding-left: 5px;
         }
-
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--saffron);
+            transform: translateY(-3px);
+        }
+        
         .copyright {
             text-align: center;
-            padding-top: 40px;
+            margin-top: 50px;
+            padding-top: 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.5);
+            color: var(--gray);
             font-size: 0.9rem;
         }
-
-        /* Language Content */
-        .lang-content {
-            display: none;
-        }
-
-        .lang-content.active {
-            display: block;
-        }
-
-        /* Mobile Responsiveness */
+        
+        /* Responsive Design */
         @media (max-width: 992px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            h2 {
-                font-size: 2rem;
-            }
-            
-            .lang-switcher {
-                top: 80px;
-                right: 10px;
-            }
-            
-            .admin-control {
-                padding: 40px 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-container {
-                padding: 15px 0;
-            }
-            
             nav ul {
                 display: none;
             }
@@ -800,148 +955,153 @@
                 display: block;
             }
             
-            .hero {
-                padding: 120px 0 80px;
+            .hero h1 {
+                font-size: 2.2rem;
             }
             
-            h1 {
-                font-size: 2rem;
+            .about-container, .trust-container {
+                grid-template-columns: 1fr;
             }
             
-            .hero-subtitle {
-                font-size: 1.1rem;
+            .about-text {
+                padding-right: 0;
             }
             
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+        }
+        
+        @media (max-width: 768px) {
             .hero-buttons {
                 flex-direction: column;
                 align-items: center;
             }
             
-            .hero-buttons .btn {
+            .btn {
                 width: 100%;
                 max-width: 300px;
+                justify-content: center;
             }
             
-            .section {
-                padding: 80px 0;
+            .feature {
+                grid-column: span 2;
             }
             
-            .dashboard {
-                flex-direction: column;
+            .content-cards, .stories-container {
+                grid-template-columns: 1fr;
             }
             
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--gray);
+            .user-dashboard, .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
             }
             
-            .lang-switcher {
-                position: fixed;
-                bottom: 20px;
-                top: auto;
-                right: 50%;
-                transform: translateX(50%);
-                background: rgba(255, 255, 255, 0.95);
-                backdrop-filter: blur(10px);
+            .admin-table {
+                display: block;
+                overflow-x: auto;
             }
         }
-
-        @media (max-width: 480px) {
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .categories-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .filter-tabs {
-                gap: 5px;
-            }
-            
-            .filter-tab {
-                padding: 10px 15px;
-                font-size: 0.9rem;
-            }
-            
-            .modal {
-                padding: 20px;
-            }
-            
-            .format-selector {
-                flex-direction: column;
-            }
-            
-            h1 {
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
                 font-size: 1.8rem;
             }
             
-            h2 {
-                font-size: 1.6rem;
+            .hero h1 {
+                font-size: 1.8rem;
             }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature {
+                grid-column: span 1;
+            }
+            
+            .categories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-dashboard, .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        /* Hidden content for other languages */
+        .lang-content {
+            display: none;
+        }
+        
+        .lang-content.active {
+            display: block;
         }
     </style>
 </head>
 <body>
-    <!-- Lotus Background Pattern -->
-    <div class="lotus-bg"></div>
-
     <!-- Language Switcher -->
-    <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="hi">हिंदी</button>
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="hi">हिन्दी</button>
         <button class="lang-btn" data-lang="mr">मराठी</button>
         <button class="lang-btn" data-lang="en">English</button>
     </div>
 
     <!-- Header -->
     <header>
-        <div class="container header-container">
+        <div class="header-container">
             <div class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-lotus"></i>
-                </div>
-                <div class="logo-text">
-                    <div class="logo-main devanagari">स्वयंनाशिक</div>
-                    <div class="logo-tagline">
-                        <span class="lang-content active" data-lang="hi">सरल, आसान और सीधे जीवन के पाठ</span>
-                        <span class="lang-content" data-lang="mr">सोपे, सरळ आणि थेट जीवनाचे धडे</span>
-                        <span class="lang-content" data-lang="en">Simple, Easy and Straight Lessons for Life</span>
-                    </div>
-                </div>
+                <i class="fas fa-spa lotus-icon"></i>
+                <span>Swayam</span>
             </div>
             
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn">
                 <i class="fas fa-bars"></i>
             </button>
             
             <nav>
-                <ul id="navMenu">
-                    <li><a href="#home" class="active">
-                        <span class="lang-content active" data-lang="hi">होम</span>
-                        <span class="lang-content" data-lang="mr">मुख्यपृष्ठ</span>
-                        <span class="lang-content" data-lang="en">Home</span>
-                    </a></li>
-                    <li><a href="#lessons">
-                        <span class="lang-content active" data-lang="hi">पाठ</span>
-                        <span class="lang-content" data-lang="mr">धडे</span>
-                        <span class="lang-content" data-lang="en">Lessons</span>
-                    </a></li>
-                    <li><a href="#categories">
-                        <span class="lang-content active" data-lang="hi">श्रेणियाँ</span>
-                        <span class="lang-content" data-lang="mr">श्रेण्या</span>
-                        <span class="lang-content" data-lang="en">Categories</span>
-                    </a></li>
-                    <li><a href="#share" id="openSubmissionModal">
-                        <span class="lang-content active" data-lang="hi">अनुभव साझा करें</span>
-                        <span class="lang-content" data-lang="mr">अनुभव शेअर करा</span>
-                        <span class="lang-content" data-lang="en">Share Your Experience</span>
-                    </a></li>
-                    <li><a href="#admin" id="openAdminDashboard">
-                        <span class="lang-content active" data-lang="hi">एडमिन</span>
-                        <span class="lang-content" data-lang="mr">प्रशासक</span>
-                        <span class="lang-content" data-lang="en">Admin</span>
-                    </a></li>
+                <ul>
+                    <li><a href="#home" class="lang-content active lang-hi" data-lang="hi">होम</a>
+                        <a href="#home" class="lang-content lang-mr" data-lang="mr">होम</a>
+                        <a href="#home" class="lang-content lang-en" data-lang="en">Home</a>
+                    </li>
+                    <li><a href="#lessons" class="lang-content active lang-hi" data-lang="hi">पाठ</a>
+                        <a href="#lessons" class="lang-content lang-mr" data-lang="mr">धडे</a>
+                        <a href="#lessons" class="lang-content lang-en" data-lang="en">Lessons</a>
+                    </li>
+                    <li><a href="#stories" class="lang-content active lang-hi" data-lang="hi">कहानियाँ</a>
+                        <a href="#stories" class="lang-content lang-mr" data-lang="mr">कथा</a>
+                        <a href="#stories" class="lang-content lang-en" data-lang="en">Stories</a>
+                    </li>
+                    <li><a href="#categories" class="lang-content active lang-hi" data-lang="hi">श्रेणियाँ</a>
+                        <a href="#categories" class="lang-content lang-mr" data-lang="mr">वर्ग</a>
+                        <a href="#categories" class="lang-content lang-en" data-lang="en">Categories</a>
+                    </li>
+                    <li><a href="#submit" class="lang-content active lang-hi" data-lang="hi">सबमिट करें</a>
+                        <a href="#submit" class="lang-content lang-mr" data-lang="mr">सबमिट करा</a>
+                        <a href="#submit" class="lang-content lang-en" data-lang="en">Submit</a>
+                    </li>
+                    <li><a href="#retreat" class="lang-content active lang-hi" data-lang="hi">रिट्रीट</a>
+                        <a href="#retreat" class="lang-content lang-mr" data-lang="mr">रिट्रीट</a>
+                        <a href="#retreat" class="lang-content lang-en" data-lang="en">Retreat</a>
+                    </li>
+                    <li><a href="#about" class="lang-content active lang-hi" data-lang="hi">हमारे बारे में</a>
+                        <a href="#about" class="lang-content lang-mr" data-lang="mr">आमच्याबद्दल</a>
+                        <a href="#about" class="lang-content lang-en" data-lang="en">About</a>
+                    </li>
+                    <li><a href="#contact" class="lang-content active lang-hi" data-lang="hi">संपर्क</a>
+                        <a href="#contact" class="lang-content lang-mr" data-lang="mr">संपर्क</a>
+                        <a href="#contact" class="lang-content lang-en" data-lang="en">Contact</a>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -949,734 +1109,682 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="container hero-content">
-            <div class="lang-content active" data-lang="hi">
-                <h1 class="devanagari">जीवन के लिए सरल, आसान और सीधे सबक</h1>
-                <p class="hero-subtitle devanagari">
-                    ऑडियो, वीडियो और टेक्स्ट अनुभव साझा करने के लिए एक मंच। सभी सामग्री प्रकाशन से पहले प्रशासक द्वारा सत्यापित की जाती है। 
-                    मानवता, व्यक्तिगत विकास और आत्म-शिक्षा पर ध्यान केंद्रित करना।
-                </p>
-            </div>
+        <div class="hero-content">
+            <h1 class="lang-content active lang-hi" data-lang="hi">जीवन के लिए सरल, आसान और सीधे सबक।</h1>
+            <h1 class="lang-content lang-mr" data-lang="mr">जीवनासाठी सोपे, सरळ आणि थेट धडे।</h1>
+            <h1 class="lang-content lang-en" data-lang="en">Simple, Easy and Straight Lessons for Life.</h1>
             
-            <div class="lang-content" data-lang="mr">
-                <h1 class="devanagari">जीवनासाठी सोपे, सरळ आणि थेट धडे</h1>
-                <p class="hero-subtitle devanagari">
-                    ऑडिओ, व्हिडिओ आणि मजकूर अनुभव शेअर करण्यासाठी एक प्लॅटफॉर्म. सर्व सामग्री प्रकाशनापूर्वी प्रशासकाद्वारे सत्यापित केली जाते. 
-                    मानवता, वैयक्तिक विकास आणि स्व-अध्ययनावर लक्ष केंद्रित करणे.
-                </p>
-            </div>
-            
-            <div class="lang-content" data-lang="en">
-                <h1>Simple, Easy and Straight Lessons for Life</h1>
-                <p class="hero-subtitle">
-                    A platform for people to share audio, video, and text experiences. All content is admin-verified before publishing. 
-                    Focus on humanity, personal growth, and self-learning.
-                </p>
-            </div>
+            <p class="lang-content active lang-hi" data-lang="hi">एक मंच जहां कोई भी मानवता की वृद्धि के लिए जीवन के अनुभव, आध्यात्मिक यात्राएं, कला, कहानियां और व्यक्तिगत सीख साझा कर सकता है। सभी सामग्री व्यवस्थापक द्वारा सत्यापित है।</p>
+            <p class="lang-content lang-mr" data-lang="mr">एक प्लॅटफॉर्म जिथे कोणीही मानवतेच्या वाढीसाठी जीवनाचे अनुभव, आध्यात्मिक प्रवास, कला, कथा आणि वैयक्तिक शिक्षण सामायिक करू शकतो. सर्व सामग्री प्रशासकाने सत्यापित केलेली आहे.</p>
+            <p class="lang-content lang-en" data-lang="en">A platform where anyone can share life experiences, spiritual journeys, art, stories, and personal learnings for humanity's growth. All content is admin verified.</p>
             
             <div class="hero-buttons">
-                <button class="btn" id="openSubmissionModalBtn">
-                    <span class="lang-content active" data-lang="hi">अनुभव साझा करें</span>
-                    <span class="lang-content" data-lang="mr">अनुभव शेअर करा</span>
-                    <span class="lang-content" data-lang="en">Share Your Experience</span>
+                <button class="btn btn-primary" id="openSubmitModal">
+                    <i class="fas fa-share-alt"></i>
+                    <span class="lang-content active lang-hi" data-lang="hi">अपना अनुभव साझा करें</span>
+                    <span class="lang-content lang-mr" data-lang="mr">तुमचा अनुभव सामायिक करा</span>
+                    <span class="lang-content lang-en" data-lang="en">Share Your Experience</span>
                 </button>
-                <a href="#lessons" class="btn btn-secondary">
-                    <span class="lang-content active" data-lang="hi">सीखना शुरू करें</span>
-                    <span class="lang-content" data-lang="mr">शिकायला सुरुवात करा</span>
-                    <span class="lang-content" data-lang="en">Start Learning</span>
-                </a>
+                <button class="btn btn-secondary" id="openAdminDashboard">
+                    <i class="fas fa-user-shield"></i>
+                    <span class="lang-content active lang-hi" data-lang="hi">व्यवस्थापक डैशबोर्ड</span>
+                    <span class="lang-content lang-mr" data-lang="mr">प्रशासक डॅशबोर्ड</span>
+                    <span class="lang-content lang-en" data-lang="en">Admin Dashboard</span>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section class="section section-light">
-        <div class="container">
-            <div class="lang-content active" data-lang="hi">
-                <h2 class="devanagari">यह कैसे काम करता है</h2>
-            </div>
-            <div class="lang-content" data-lang="mr">
-                <h2 class="devanagari">हे कसे काम करते</h2>
-            </div>
-            <div class="lang-content" data-lang="en">
-                <h2>How It Works</h2>
+    <!-- What is Swayam -->
+    <section class="about-swayam" id="about">
+        <div class="section-title">
+            <h2 class="lang-content active lang-hi" data-lang="hi">स्वयं क्या है?</h2>
+            <h2 class="lang-content lang-mr" data-lang="mr">स्वयं म्हणजे काय?</h2>
+            <h2 class="lang-content lang-en" data-lang="en">What is Swayam?</h2>
+            
+            <p class="lang-content active lang-hi" data-lang="hi">स्वयं एक गैर-व्यावसायिक मंच है जो लोगों को उनके 'स्व' से फिर से जुड़ने में मदद करता है</p>
+            <p class="lang-content lang-mr" data-lang="mr">स्वयं हा एक नॉन-कॉमर्शियल प्लॅटफॉर्म आहे जो लोकांना त्यांच्या 'स्वतः' शी पुन्हा जोडण्यास मदत करतो</p>
+            <p class="lang-content lang-en" data-lang="en">Swayam is a non-commercial platform that helps people reconnect with their 'self'</p>
+        </div>
+        
+        <div class="about-container">
+            <div class="about-text">
+                <h3 class="lang-content active lang-hi" data-lang="hi">हम सबकी कहानी</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">आमची सर्व कहाणी</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Our Collective Story</h3>
+                
+                <p class="lang-content active lang-hi" data-lang="hi">स्वयं सिर्फ विशेषज्ञों के लिए नहीं है - यह हर किसी के लिए है जो जीवन के सबक साझा करना चाहता है। यहाँ, हर अनुभव मूल्यवान है, हर कहानी सुनने लायक है, और हर व्यक्ति शिक्षक हो सकता है।</p>
+                <p class="lang-content lang-mr" data-lang="mr">स्वयं फक्त तज्ञांसाठी नाही - हे प्रत्येकासाठी आहे ज्याला जीवनाचे धडे सामायिक करायचे आहेत. इथे, प्रत्येक अनुभव मौल्यवान आहे, प्रत्येक कथा ऐकण्यासारखी आहे आणि प्रत्येक व्यक्ती शिक्षक होऊ शकते.</p>
+                <p class="lang-content lang-en" data-lang="en">Swayam is not just for experts - it's for everyone who wants to share life lessons. Here, every experience is valuable, every story is worth hearing, and every person can be a teacher.</p>
+                
+                <div class="about-features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4 class="lang-content active lang-hi" data-lang="hi">मानवीय संवाद</h4>
+                            <h4 class="lang-content lang-mr" data-lang="mr">मानवी संवाद</h4>
+                            <h4 class="lang-content lang-en" data-lang="en">Human Connection</h4>
+                            <p class="lang-content active lang-hi" data-lang="hi">हृदय से हृदय का संवाद</p>
+                            <p class="lang-content lang-mr" data-lang="mr">हृदयातून हृदयापर्यंत संवाद</p>
+                            <p class="lang-content lang-en" data-lang="en">Heart-to-heart communication</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div>
+                            <h4 class="lang-content active lang-hi" data-lang="hi">सामुदायिक विकास</h4>
+                            <h4 class="lang-content lang-mr" data-lang="mr">समुदाय विकास</h4>
+                            <h4 class="lang-content lang-en" data-lang="en">Community Growth</h4>
+                            <p class="lang-content active lang-hi" data-lang="hi">एक साथ सीखना और बढ़ना</p>
+                            <p class="lang-content lang-mr" data-lang="mr">एकत्र शिकणे आणि वाढणे</p>
+                            <p class="lang-content lang-en" data-lang="en">Learning and growing together</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h4 class="lang-content active lang-hi" data-lang="hi">आध्यात्मिक विकास</h4>
+                            <h4 class="lang-content lang-mr" data-lang="mr">आध्यात्मिक वाढ</h4>
+                            <h4 class="lang-content lang-en" data-lang="en">Spiritual Growth</h4>
+                            <p class="lang-content active lang-hi" data-lang="hi">आत्म-खोज और परिवर्तन</p>
+                            <p class="lang-content lang-mr" data-lang="mr">स्वतःची शोध आणि परिवर्तन</p>
+                            <p class="lang-content lang-en" data-lang="en">Self-discovery and transformation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="lang-content active lang-hi" data-lang="hi">विश्वसनीय सामग्री</h4>
+                            <h4 class="lang-content lang-mr" data-lang="mr">विश्वसनीय सामग्री</h4>
+                            <h4 class="lang-content lang-en" data-lang="en">Trusted Content</h4>
+                            <p class="lang-content active lang-hi" data-lang="hi">सभी सामग्री प्रशासक द्वारा सत्यापित</p>
+                            <p class="lang-content lang-mr" data-lang="mr">सर्व सामग्री प्रशासकाद्वारे सत्यापित</p>
+                            <p class="lang-content lang-en" data-lang="en">All content admin verified</p>
+                        </div>
+                    </div>
+                </div>
             </div>
             
-            <div class="steps-container">
-                <div class="step card">
+            <div class="about-illustration">
+                <div style="background-color: var(--saffron-soft); height: 300px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--saffron); font-size: 5rem;">
+                    <i class="fas fa-spa"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Building Section -->
+    <section class="trust-section">
+        <div class="section-title">
+            <h2 class="lang-content active lang-hi" data-lang="hi">विश्वास और सुरक्षा</h2>
+            <h2 class="lang-content lang-mr" data-lang="mr">विश्वास आणि सुरक्षा</h2>
+            <h2 class="lang-content lang-en" data-lang="en">Trust & Safety</h2>
+            
+            <p class="lang-content active lang-hi" data-lang="hi">हमारी सामग्री सत्यापन प्रक्रिया गुणवत्ता और सुरक्षा सुनिश्चित करती है</p>
+            <p class="lang-content lang-mr" data-lang="mr">आमची सामग्री प्रमाणीकरण प्रक्रिया गुणवत्ता आणि सुरक्षा सुनिश्चित करते</p>
+            <p class="lang-content lang-en" data-lang="en">Our content verification process ensures quality and safety</p>
+        </div>
+        
+        <div class="trust-container">
+            <div class="trust-illustration">
+                <div style="background-color: var(--white); height: 300px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 5rem;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+            
+            <div class="trust-steps">
+                <div class="trust-step">
                     <div class="step-number">1</div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">भाषा चुनें</h3>
-                        <p class="devanagari">हिंदी, मराठी या अंग्रेजी में से अपनी पसंदीदा भाषा चुनें।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">भाषा निवडा</h3>
-                        <p class="devanagari">हिंदी, मराठी किंवा इंग्रजी यापैकी आपली आवडती भाषा निवडा.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Select Language</h3>
-                        <p>Choose your preferred language from Hindi, Marathi, or English.</p>
+                    <div class="step-content">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">सबमिशन</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">सबमिशन</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Submission</h4>
+                        <p class="lang-content active lang-hi" data-lang="hi">उपयोगकर्ता ऑडियो, वीडियो या पाठ के रूप में अपना अनुभव सबमिट करते हैं</p>
+                        <p class="lang-content lang-mr" data-lang="mr">वापरकर्ते ऑडिओ, व्हिडिओ किंवा मजकूर स्वरूपात त्यांचा अनुभव सबमिट करतात</p>
+                        <p class="lang-content lang-en" data-lang="en">Users submit their experiences in audio, video or text format</p>
                     </div>
                 </div>
                 
-                <div class="step card">
+                <div class="trust-step">
                     <div class="step-number">2</div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">अनुभव साझा करें</h3>
-                        <p class="devanagari">ऑडियो, वीडियो या टेक्स्ट के रूप में अपना ज्ञान साझा करें।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">अनुभव शेअर करा</h3>
-                        <p class="devanagari">ऑडिओ, व्हिडिओ किंवा मजकूर म्हणून आपले ज्ञान शेअर करा.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Share Experience</h3>
-                        <p>Share your knowledge as audio, video, or text.</p>
+                    <div class="step-content">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">समीक्षा</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">पुनरावलोकन</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Review</h4>
+                        <p class="lang-content active lang-hi" data-lang="hi">हमारी टीम प्रासंगिकता, गुणवत्ता और मानदंडों के लिए सामग्री की समीक्षा करती है</p>
+                        <p class="lang-content lang-mr" data-lang="mr">आमची टीम संबंधितता, गुणवत्ता आणि मानदंडांसाठी सामग्रीचे पुनरावलोकन करते</p>
+                        <p class="lang-content lang-en" data-lang="en">Our team reviews content for relevance, quality and guidelines</p>
                     </div>
                 </div>
                 
-                <div class="step card">
+                <div class="trust-step">
                     <div class="step-number">3</div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">स्वीकृति की प्रतीक्षा</h3>
-                        <p class="devanagari">आपकी सामग्री "स्वीकृति प्रतीक्षित" स्थिति में चली जाती है।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">मंजुरीची वाट पहा</h3>
-                        <p class="devanagari">तुमची सामग्री "मंजुरी प्रतीक्षित" स्थितीत जाते.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Pending Approval</h3>
-                        <p>Your content goes into "Pending Approval" status.</p>
+                    <div class="step-content">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">सत्यापन</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">प्रमाणीकरण</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Verification</h4>
+                        <p class="lang-content active lang-hi" data-lang="hi">सामग्री सटीकता, आध्यात्मिक मूल्य और उपयोगिता के लिए सत्यापित की जाती है</p>
+                        <p class="lang-content lang-mr" data-lang="mr">सामग्री अचूकता, आध्यात्मिक मूल्य आणि उपयुक्ततेसाठी प्रमाणित केली जाते</p>
+                        <p class="lang-content lang-en" data-lang="en">Content is verified for accuracy, spiritual value and usefulness</p>
                     </div>
                 </div>
                 
-                <div class="step card">
+                <div class="trust-step">
                     <div class="step-number">4</div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">प्रशासक समीक्षा</h3>
-                        <p class="devanagari">प्रशासक सामग्री की समीक्षा करता है और स्वीकृत या अस्वीकृत करता है।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">प्रशासक समीक्षा</h3>
-                        <p class="devanagari">प्रशासक सामग्रीचे पुनरावलोकन करतो आणि मंजूर किंवा नाकारतो.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Admin Review</h3>
-                        <p>Admin reviews the content and approves or rejects it.</p>
-                    </div>
-                </div>
-                
-                <div class="step card">
-                    <div class="step-number">5</div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">सार्वजनिक प्रकाशन</h3>
-                        <p class="devanagari">स्वीकृत सामग्री सार्वजनिक रूप से प्रकाशित हो जाती है।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">सार्वजनिक प्रकाशन</h3>
-                        <p class="devanagari">मंजूर सामग्री सार्वजनिकपणे प्रकाशित केली जाते.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Public Publication</h3>
-                        <p>Approved content gets published publicly.</p>
+                    <div class="step-content">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">प्रकाशन</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">प्रकाशन</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Publication</h4>
+                        <p class="lang-content active lang-hi" data-lang="hi">केवल स्वीकृत सामग्री को "प्रशासक द्वारा सत्यापित" बैज के साथ प्रकाशित किया जाता है</p>
+                        <p class="lang-content lang-mr" data-lang="mr">फक्त मान्य सामग्री "प्रशासकाद्वारे प्रमाणित" बॅजसह प्रकाशित केली जाते</p>
+                        <p class="lang-content lang-en" data-lang="en">Only approved content is published with "Admin Verified" badge</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Content Formats Section -->
-    <section class="section section-beige" id="lessons">
-        <div class="container">
-            <div class="lang-content active" data-lang="hi">
-                <h2 class="devanagari">सामग्री प्रारूप</h2>
-            </div>
-            <div class="lang-content" data-lang="mr">
-                <h2 class="devanagari">सामग्री स्वरूप</h2>
-            </div>
-            <div class="lang-content" data-lang="en">
-                <h2>Content Formats</h2>
-            </div>
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="section-title">
+            <h2 class="lang-content active lang-hi" data-lang="hi">श्रेणियाँ</h2>
+            <h2 class="lang-content lang-mr" data-lang="mr">वर्ग</h2>
+            <h2 class="lang-content lang-en" data-lang="en">Categories</h2>
             
-            <div class="filter-tabs">
-                <div class="filter-tab active" data-filter="all">
-                    <i class="fas fa-th"></i>
-                    <span class="lang-content active" data-lang="hi">सभी</span>
-                    <span class="lang-content" data-lang="mr">सर्व</span>
-                    <span class="lang-content" data-lang="en">All</span>
-                </div>
-                <div class="filter-tab" data-filter="audio">
-                    <i class="fas fa-headphones"></i>
-                    <span class="lang-content active" data-lang="hi">ऑडियो</span>
-                    <span class="lang-content" data-lang="mr">ऑडिओ</span>
-                    <span class="lang-content" data-lang="en">Audio</span>
-                </div>
-                <div class="filter-tab" data-filter="video">
-                    <i class="fas fa-video"></i>
-                    <span class="lang-content active" data-lang="hi">वीडियो</span>
-                    <span class="lang-content" data-lang="mr">व्हिडिओ</span>
-                    <span class="lang-content" data-lang="en">Video</span>
-                </div>
-                <div class="filter-tab" data-filter="text">
-                    <i class="fas fa-file-alt"></i>
-                    <span class="lang-content active" data-lang="hi">टेक्स्ट</span>
-                    <span class="lang-content" data-lang="mr">मजकूर</span>
-                    <span class="lang-content" data-lang="en">Text</span>
-                </div>
-            </div>
-            
-            <div class="content-grid">
-                <!-- Audio Content -->
-                <div class="content-card card" data-type="audio">
-                    <span class="content-type audio">
-                        <i class="fas fa-headphones"></i> 
-                        <span class="lang-content active" data-lang="hi">ऑडियो</span>
-                        <span class="lang-content" data-lang="mr">ऑडिओ</span>
-                        <span class="lang-content" data-lang="en">Audio</span>
-                    </span>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">आंतरिक शांति के लिए ध्यान</h3>
-                        <p class="devanagari">एक मार्गदर्शित ध्यान सत्र जो आपको आंतरिक शांति और स्पष्टता खोजने में मदद करता है।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">आंतरिक शांतीसाठी ध्यान</h3>
-                        <p class="devanagari">एक मार्गदर्शित ध्यान सत्र जे आपल्याला आंतरिक शांती आणि स्पष्टता शोधण्यास मदत करते.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Meditation for Inner Peace</h3>
-                        <p>A guided meditation session that helps you find inner peace and clarity.</p>
-                    </div>
-                    <div class="approved-badge">
-                        <i class="fas fa-check-circle"></i>
-                        <span class="lang-content active" data-lang="hi">प्रशासक द्वारा स्वीकृत</span>
-                        <span class="lang-content" data-lang="mr">प्रशासकाद्वारे मंजूर</span>
-                        <span class="lang-content" data-lang="en">Approved by Admin</span>
-                    </div>
-                </div>
-                
-                <!-- Video Content -->
-                <div class="content-card card" data-type="video">
-                    <span class="content-type video">
-                        <i class="fas fa-video"></i> 
-                        <span class="lang-content active" data-lang="hi">वीडियो</span>
-                        <span class="lang-content" data-lang="mr">व्हिडिओ</span>
-                        <span class="lang-content" data-lang="en">Video</span>
-                    </span>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">सरल जीवन जीने की कला</h3>
-                        <p class="devanagari">जटिलता को कम करने और अर्थपूर्ण जीवन जीने के व्यावहारिक तरीके।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">साधे जीवन जगण्याची कला</h3>
-                        <p class="devanagari">गुंतागुंत कमी करण्याचे आणि अर्थपूर्ण जीवन जगण्याचे व्यावहारिक मार्ग.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>The Art of Living Simply</h3>
-                        <p>Practical ways to reduce complexity and live a meaningful life.</p>
-                    </div>
-                    <div class="approved-badge">
-                        <i class="fas fa-check-circle"></i>
-                        <span class="lang-content active" data-lang="hi">प्रशासक द्वारा स्वीकृत</span>
-                        <span class="lang-content" data-lang="mr">प्रशासकाद्वारे मंजूर</span>
-                        <span class="lang-content" data-lang="en">Approved by Admin</span>
-                    </div>
-                </div>
-                
-                <!-- Text Content -->
-                <div class="content-card card" data-type="text">
-                    <span class="content-type">
-                        <i class="fas fa-file-alt"></i> 
-                        <span class="lang-content active" data-lang="hi">टेक्स्ट</span>
-                        <span class="lang-content" data-lang="mr">मजकूर</span>
-                        <span class="lang-content" data-lang="en">Text</span>
-                    </span>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">दैनिक कृतज्ञता अभ्यास</h3>
-                        <p class="devanagari">कृतज्ञता की शक्ति को अपने दैनिक जीवन में शामिल करने के लिए एक सरल मार्गदर्शिका।</p>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">दैनंदिन कृतज्ञता सराव</h3>
-                        <p class="devanagari">कृतज्ञतेची शक्ती आपल्या दैनंदिन जीवनात समाविष्ट करण्यासाठी एक सोपी मार्गदर्शिका.</p>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Daily Gratitude Practice</h3>
-                        <p>A simple guide to incorporate the power of gratitude into your daily life.</p>
-                    </div>
-                    <div class="approved-badge">
-                        <i class="fas fa-check-circle"></i>
-                        <span class="lang-content active" data-lang="hi">प्रशासक द्वारा स्वीकृत</span>
-                        <span class="lang-content" data-lang="mr">प्रशासकाद्वारे मंजूर</span>
-                        <span class="lang-content" data-lang="en">Approved by Admin</span>
-                    </div>
-                </div>
-            </div>
+            <p class="lang-content active lang-hi" data-lang="hi">जीवन के विभिन्न पहलुओं को कवर करने वाली श्रेणियों में अन्वेषण करें</p>
+            <p class="lang-content lang-mr" data-lang="mr">जीवनाच्या विविध पैलूंना समाविष्ट करणाऱ्या श्रेणींमध्ये शोध घ्या</p>
+            <p class="lang-content lang-en" data-lang="en">Explore categories covering various aspects of life</p>
+        </div>
+        
+        <div class="categories-container">
+            <!-- Category cards will be generated by JavaScript -->
         </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="section section-light" id="categories">
-        <div class="container">
-            <div class="lang-content active" data-lang="hi">
-                <h2 class="devanagari">श्रेणियाँ</h2>
-            </div>
-            <div class="lang-content" data-lang="mr">
-                <h2 class="devanagari">श्रेण्या</h2>
-            </div>
-            <div class="lang-content" data-lang="en">
-                <h2>Categories</h2>
-            </div>
+    <!-- Content Showcase -->
+    <section class="content-showcase" id="lessons">
+        <div class="section-title">
+            <h2 class="lang-content active lang-hi" data-lang="hi">सामग्री</h2>
+            <h2 class="lang-content lang-mr" data-lang="mr">सामग्री</h2>
+            <h2 class="lang-content lang-en" data-lang="en">Content</h2>
             
-            <div class="categories-grid">
-                <div class="category-card saffron">
-                    <div class="category-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">मन और शांति</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">मन आणि शांती</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Mind & Peace</h3>
-                    </div>
-                </div>
-                
-                <div class="category-card green">
-                    <div class="category-icon">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">जीवन के पाठ</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">जीवनाचे धडे</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Life Lessons</h3>
-                    </div>
-                </div>
-                
-                <div class="category-card saffron">
-                    <div class="category-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">प्रेरणा</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">प्रेरणा</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Motivation</h3>
-                    </div>
-                </div>
-                
-                <div class="category-card green">
-                    <div class="category-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">रिश्ते</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">नातेसंबंध</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Relationships</h3>
-                    </div>
-                </div>
-                
-                <div class="category-card saffron">
-                    <div class="category-icon">
-                        <i class="fas fa-hands-helping"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">मानवता</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">मानवता</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Humanity</h3>
-                    </div>
-                </div>
-                
-                <div class="category-card green">
-                    <div class="category-icon">
-                        <i class="fas fa-seedling"></i>
-                    </div>
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 class="devanagari">आध्यात्मिक विकास</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 class="devanagari">आध्यात्मिक विकास</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3>Spiritual Growth</h3>
-                    </div>
-                </div>
-            </div>
+            <p class="lang-content active lang-hi" data-lang="hi">विभिन्न प्रारूपों में प्रशासक-सत्यापित सामग्री</p>
+            <p class="lang-content lang-mr" data-lang="mr">विविध स्वरूपांमध्ये प्रशासक-सत्यापित सामग्री</p>
+            <p class="lang-content lang-en" data-lang="en">Admin-verified content in various formats</p>
+        </div>
+        
+        <div class="content-tabs">
+            <button class="tab-btn active" data-type="all">
+                <span class="lang-content active lang-hi" data-lang="hi">सभी</span>
+                <span class="lang-content lang-mr" data-lang="mr">सर्व</span>
+                <span class="lang-content lang-en" data-lang="en">All</span>
+            </button>
+            <button class="tab-btn" data-type="audio">
+                <i class="fas fa-music"></i>
+                <span class="lang-content active lang-hi" data-lang="hi">ऑडियो</span>
+                        <span class="lang-content lang-mr" data-lang="mr">ऑडिओ</span>
+                        <span class="lang-content lang-en" data-lang="en">Audio</span>
+            </button>
+            <button class="tab-btn" data-type="video">
+                <i class="fas fa-video"></i>
+                <span class="lang-content active lang-hi" data-lang="hi">वीडियो</span>
+                        <span class="lang-content lang-mr" data-lang="mr">व्हिडिओ</span>
+                        <span class="lang-content lang-en" data-lang="en">Video</span>
+            </button>
+            <button class="tab-btn" data-type="text">
+                <i class="fas fa-file-alt"></i>
+                <span class="lang-content active lang-hi" data-lang="hi">पाठ</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मजकूर</span>
+                        <span class="lang-content lang-en" data-lang="en">Text</span>
+            </button>
+        </div>
+        
+        <div class="content-cards">
+            <!-- Content cards will be generated by JavaScript -->
         </div>
     </section>
 
-    <!-- Admin Control Section -->
-    <div class="container">
-        <div class="admin-control">
-            <i class="fas fa-shield-alt" style="font-size: 3.5rem; margin-bottom: 20px;"></i>
-            <div class="lang-content active" data-lang="hi">
-                <h3 style="color: white;">केवल प्रशासक सत्यापित सामग्री</h3>
-                <p style="color: rgba(255,255,255,0.9); margin: 20px 0;">
-                    इस प्लेटफ़ॉर्म पर प्रत्येक सामग्री को हमारी प्रशासक टीम द्वारा सावधानीपूर्वक जाँचा जाता है। 
-                    हम सुनिश्चित करते हैं कि सभी पाठ सकारात्मक, सटीक और सुरक्षित हैं। 
-                    उपयोगकर्ता सीधे प्रकाशित नहीं कर सकते - सभी सामग्री प्रकाशन से पहले प्रशासक अनुमोदन से गुजरती है।
-                </p>
-            </div>
-            <div class="lang-content" data-lang="mr">
-                <h3 style="color: white;">फक्त प्रशासक सत्यापित सामग्री</h3>
-                <p style="color: rgba(255,255,255,0.9); margin: 20px 0;">
-                    या प्लॅटफॉर्मवरील प्रत्येक सामग्री आमच्या प्रशासकीय संघाद्वारे काळजीपूर्वक तपासली जाते. 
-                    आम्ही हे सुनिश्चित करतो की सर्व धडे सकारात्मक, अचूक आणि सुरक्षित आहेत. 
-                    वापरकर्ते थेट प्रकाशित करू शकत नाहीत - सर्व सामग्री प्रकाशनापूर्वी प्रशासक मंजुरीमधून जाते.
-                </p>
-            </div>
-            <div class="lang-content" data-lang="en">
-                <h3 style="color: white;">Admin Verified Content Only</h3>
-                <p style="color: rgba(255,255,255,0.9); margin: 20px 0;">
-                    Every piece of content on this platform is carefully checked by our admin team. 
-                    We ensure all lessons are positive, accurate, and safe. 
-                    Users cannot publish directly - all content goes through admin approval before publishing.
-                </p>
-            </div>
+    <!-- Stories -->
+    <section class="stories" id="stories">
+        <div class="section-title">
+            <h2 class="lang-content active lang-hi" data-lang="hi">कहानियाँ</h2>
+            <h2 class="lang-content lang-mr" data-lang="mr">कथा</h2>
+            <h2 class="lang-content lang-en" data-lang="en">Stories</h2>
+            
+            <p class="lang-content active lang-hi" data-lang="hi">वास्तविक लोगों की आध्यात्मिक यात्रा और जीवन के सबक</p>
+            <p class="lang-content lang-mr" data-lang="mr">वास्तविक लोकांचे आध्यात्मिक प्रवास आणि जीवनाचे धडे</p>
+            <p class="lang-content lang-en" data-lang="en">Spiritual journeys and life lessons from real people</p>
         </div>
-    </div>
+        
+        <div class="stories-container">
+            <!-- Story cards will be generated by JavaScript -->
+        </div>
+    </section>
 
     <!-- User Submission Modal -->
-    <div class="modal-overlay" id="submissionModal">
-        <div class="modal">
-            <button class="close-modal" id="closeSubmissionModal">&times;</button>
-            
-            <div class="lang-content active" data-lang="hi">
-                <h2 class="devanagari">अनुभव साझा करें</h2>
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="lang-content active lang-hi" data-lang="hi">अपना अनुभव साझा करें</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">तुमचा अनुभव सामायिक करा</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Share Your Experience</h3>
+                <button class="close-modal">&times;</button>
             </div>
-            <div class="lang-content" data-lang="mr">
-                <h2 class="devanagari">अनुभव शेअर करा</h2>
-            </div>
-            <div class="lang-content" data-lang="en">
-                <h2>Share Your Experience</h2>
-            </div>
-            
-            <form id="submissionForm">
-                <div class="form-group">
-                    <label for="title">
-                        <span class="lang-content active" data-lang="hi">शीर्षक</span>
-                        <span class="lang-content" data-lang="mr">शीर्षक</span>
-                        <span class="lang-content" data-lang="en">Title</span>
-                    </label>
-                    <input type="text" id="title" class="form-control" required>
+            <div class="modal-body">
+                <!-- User Dashboard Summary -->
+                <div class="user-dashboard">
+                    <div class="dashboard-card">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">ड्राफ्ट</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">मसूदा</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Draft</h4>
+                        <div class="status-count">2</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">लंबित</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">प्रलंबित</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Pending</h4>
+                        <div class="status-count">3</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">स्वीकृत</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">मान्य</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Approved</h4>
+                        <div class="status-count">5</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 class="lang-content active lang-hi" data-lang="hi">अस्वीकृत</h4>
+                        <h4 class="lang-content lang-mr" data-lang="mr">अमान्य</h4>
+                        <h4 class="lang-content lang-en" data-lang="en">Rejected</h4>
+                        <div class="status-count">1</div>
+                    </div>
                 </div>
                 
-                <div class="form-group">
-                    <label for="description">
-                        <span class="lang-content active" data-lang="hi">विवरण</span>
-                        <span class="lang-content" data-lang="mr">वर्णन</span>
-                        <span class="lang-content" data-lang="en">Description</span>
-                    </label>
-                    <textarea id="description" class="form-control" rows="4" required></textarea>
+                <div class="form-tabs">
+                    <button class="form-tab active" data-step="audio">
+                        <i class="fas fa-music"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">ऑडियो</span>
+                        <span class="lang-content lang-mr" data-lang="mr">ऑडिओ</span>
+                        <span class="lang-content lang-en" data-lang="en">Audio</span>
+                    </button>
+                    <button class="form-tab" data-step="video">
+                        <i class="fas fa-video"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">वीडियो</span>
+                        <span class="lang-content lang-mr" data-lang="mr">व्हिडिओ</span>
+                        <span class="lang-content lang-en" data-lang="en">Video</span>
+                    </button>
+                    <button class="form-tab" data-step="text">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">पाठ/ब्लॉग</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मजकूर/ब्लॉग</span>
+                        <span class="lang-content lang-en" data-lang="en">Text/Blog</span>
+                    </button>
                 </div>
                 
-                <div class="form-group">
-                    <label>
-                        <span class="lang-content active" data-lang="hi">प्रारूप</span>
-                        <span class="lang-content" data-lang="mr">स्वरूप</span>
-                        <span class="lang-content" data-lang="en">Format</span>
-                    </label>
-                    <div class="format-selector">
-                        <div class="format-option" data-format="audio">
-                            <i class="fas fa-headphones" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                            <div class="lang-content active" data-lang="hi">ऑडियो</div>
-                            <div class="lang-content" data-lang="mr">ऑडिओ</div>
-                            <div class="lang-content" data-lang="en">Audio</div>
-                        </div>
-                        <div class="format-option" data-format="video">
-                            <i class="fas fa-video" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                            <div class="lang-content active" data-lang="hi">वीडियो</div>
-                            <div class="lang-content" data-lang="mr">व्हिडिओ</div>
-                            <div class="lang-content" data-lang="en">Video</div>
-                        </div>
-                        <div class="format-option" data-format="text">
-                            <i class="fas fa-file-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                            <div class="lang-content active" data-lang="hi">टेक्स्ट</div>
-                            <div class="lang-content" data-lang="mr">मजकूर</div>
-                            <div class="lang-content" data-lang="en">Text</div>
+                <!-- Audio Form -->
+                <div class="form-step active" id="audioForm">
+                    <div class="form-group">
+                        <label for="audioTitle" class="lang-content active lang-hi" data-lang="hi">शीर्षक</label>
+                        <label for="audioTitle" class="lang-content lang-mr" data-lang="mr">शीर्षक</label>
+                        <label for="audioTitle" class="lang-content lang-en" data-lang="en">Title</label>
+                        <input type="text" id="audioTitle" class="form-control" placeholder="अपने ऑडियो के लिए एक सार्थक शीर्षक">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="lang-content active lang-hi" data-lang="hi">ऑडियो अपलोड करें</label>
+                        <label class="lang-content lang-mr" data-lang="mr">ऑडिओ अपलोड करा</label>
+                        <label class="lang-content lang-en" data-lang="en">Upload Audio</label>
+                        <div class="upload-area" id="audioUpload">
+                            <i class="fas fa-file-audio"></i>
+                            <p class="lang-content active lang-hi" data-lang="hi">ऑडियो फ़ाइल खींचें और छोड़ें या ब्राउज़ करें</p>
+                            <p class="lang-content lang-mr" data-lang="mr">ऑडिओ फाइल ड्रॅग आणि ड्रॉप करा किंवा ब्राउझ करा</p>
+                            <p class="lang-content lang-en" data-lang="en">Drag and drop audio file or browse</p>
+                            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 10px;">MP3, WAV, M4A (अधिकतम 50MB)</p>
                         </div>
                     </div>
-                    <input type="hidden" id="format" required>
+                    
+                    <div class="form-group">
+                        <label for="audioDescription" class="lang-content active lang-hi" data-lang="hi">विवरण</label>
+                        <label for="audioDescription" class="lang-content lang-mr" data-lang="mr">वर्णन</label>
+                        <label for="audioDescription" class="lang-content lang-en" data-lang="en">Description</label>
+                        <textarea id="audioDescription" class="form-control" rows="4" placeholder="अपने ऑडियो का संक्षिप्त विवरण दें"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="audioCategory" class="lang-content active lang-hi" data-lang="hi">श्रेणी</label>
+                        <label for="audioCategory" class="lang-content lang-mr" data-lang="mr">वर्ग</label>
+                        <label for="audioCategory" class="lang-content lang-en" data-lang="en">Category</label>
+                        <select id="audioCategory" class="form-control">
+                            <option value="">श्रेणी चुनें</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="audioLanguage" class="lang-content active lang-hi" data-lang="hi">भाषा</label>
+                        <label for="audioLanguage" class="lang-content lang-mr" data-lang="mr">भाषा</label>
+                        <label for="audioLanguage" class="lang-content lang-en" data-lang="en">Language</label>
+                        <select id="audioLanguage" class="form-control">
+                            <option value="hi">हिन्दी</option>
+                            <option value="mr">मराठी</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">स्वीकृति के लिए सबमिट करें</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मान्यतेसाठी सबमिट करा</span>
+                        <span class="lang-content lang-en" data-lang="en">Submit for Approval</span>
+                    </button>
                 </div>
                 
-                <div class="form-group">
-                    <label for="category">
-                        <span class="lang-content active" data-lang="hi">श्रेणी</span>
-                        <span class="lang-content" data-lang="mr">श्रेणी</span>
-                        <span class="lang-content" data-lang="en">Category</span>
-                    </label>
-                    <select id="category" class="form-control" required>
-                        <option value="">-- 
-                            <span class="lang-content active" data-lang="hi">चयन करें</span>
-                            <span class="lang-content" data-lang="mr">निवडा</span>
-                            <span class="lang-content" data-lang="en">Select</span>
-                        --</option>
-                        <option value="mind-peace">
-                            <span class="lang-content active" data-lang="hi">मन और शांति</span>
-                            <span class="lang-content" data-lang="mr">मन आणि शांती</span>
-                            <span class="lang-content" data-lang="en">Mind & Peace</span>
-                        </option>
-                        <option value="life-lessons">
-                            <span class="lang-content active" data-lang="hi">जीवन के पाठ</span>
-                            <span class="lang-content" data-lang="mr">जीवनाचे धडे</span>
-                            <span class="lang-content" data-lang="en">Life Lessons</span>
-                        </option>
-                        <option value="motivation">
-                            <span class="lang-content active" data-lang="hi">प्रेरणा</span>
-                            <span class="lang-content" data-lang="mr">प्रेरणा</span>
-                            <span class="lang-content" data-lang="en">Motivation</span>
-                        </option>
-                    </select>
+                <!-- Video Form -->
+                <div class="form-step" id="videoForm">
+                    <div class="form-group">
+                        <label for="videoTitle" class="lang-content active lang-hi" data-lang="hi">शीर्षक</label>
+                        <label for="videoTitle" class="lang-content lang-mr" data-lang="mr">शीर्षक</label>
+                        <label for="videoTitle" class="lang-content lang-en" data-lang="en">Title</label>
+                        <input type="text" id="videoTitle" class="form-control" placeholder="अपने वीडियो के लिए एक सार्थक शीर्षक">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="lang-content active lang-hi" data-lang="hi">वीडियो अपलोड करें या YouTube लिंक</label>
+                        <label class="lang-content lang-mr" data-lang="mr">व्हिडिओ अपलोड करा किंवा YouTube दुवा</label>
+                        <label class="lang-content lang-en" data-lang="en">Upload Video or YouTube Link</label>
+                        <div class="upload-area" id="videoUpload">
+                            <i class="fas fa-video"></i>
+                            <p class="lang-content active lang-hi" data-lang="hi">वीडियो फ़ाइल खींचें और छोड़ें या ब्राउज़ करें</p>
+                            <p class="lang-content lang-mr" data-lang="mr">व्हिडिओ फाइल ड्रॅग आणि ड्रॉप करा किंवा ब्राउझ करा</p>
+                            <p class="lang-content lang-en" data-lang="en">Drag and drop video file or browse</p>
+                            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 10px;">MP4, MOV, AVI (अधिकतम 200MB)</p>
+                        </div>
+                        <input type="text" class="form-control" style="margin-top: 10px;" placeholder="या YouTube URL दर्ज करें">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoDescription" class="lang-content active lang-hi" data-lang="hi">विवरण</label>
+                        <label for="videoDescription" class="lang-content lang-mr" data-lang="mr">वर्णन</label>
+                        <label for="videoDescription" class="lang-content lang-en" data-lang="en">Description</label>
+                        <textarea id="videoDescription" class="form-control" rows="4" placeholder="अपने वीडियो का संक्षिप्त विवरण दें"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoCategory" class="lang-content active lang-hi" data-lang="hi">श्रेणी</label>
+                        <label for="videoCategory" class="lang-content lang-mr" data-lang="mr">वर्ग</label>
+                        <label for="videoCategory" class="lang-content lang-en" data-lang="en">Category</label>
+                        <select id="videoCategory" class="form-control">
+                            <option value="">श्रेणी चुनें</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoLanguage" class="lang-content active lang-hi" data-lang="hi">भाषा</label>
+                        <label for="videoLanguage" class="lang-content lang-mr" data-lang="mr">भाषा</label>
+                        <label for="videoLanguage" class="lang-content lang-en" data-lang="en">Language</label>
+                        <select id="videoLanguage" class="form-control">
+                            <option value="hi">हिन्दी</option>
+                            <option value="mr">मराठी</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">स्वीकृति के लिए सबमिट करें</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मान्यतेसाठी सबमिट करा</span>
+                        <span class="lang-content lang-en" data-lang="en">Submit for Approval</span>
+                    </button>
                 </div>
                 
-                <div class="form-group">
-                    <label for="upload">
-                        <span class="lang-content active" data-lang="hi">फ़ाइल अपलोड</span>
-                        <span class="lang-content" data-lang="mr">फाइल अपलोड</span>
-                        <span class="lang-content" data-lang="en">File Upload</span>
-                    </label>
-                    <input type="file" id="upload" class="form-control">
-                    <small style="color: var(--dark-gray); display: block; margin-top: 5px;">
-                        <span class="lang-content active" data-lang="hi">अधिकतम फ़ाइल आकार: 50MB</span>
-                        <span class="lang-content" data-lang="mr">कमाल फाइल आकार: 50MB</span>
-                        <span class="lang-content" data-lang="en">Maximum file size: 50MB</span>
-                    </small>
+                <!-- Text Form -->
+                <div class="form-step" id="textForm">
+                    <div class="form-group">
+                        <label for="textTitle" class="lang-content active lang-hi" data-lang="hi">शीर्षक</label>
+                        <label for="textTitle" class="lang-content lang-mr" data-lang="mr">शीर्षक</label>
+                        <label for="textTitle" class="lang-content lang-en" data-lang="en">Title</label>
+                        <input type="text" id="textTitle" class="form-control" placeholder="अपने ब्लॉग/लेख के लिए एक सार्थक शीर्षक">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="textContent" class="lang-content active lang-hi" data-lang="hi">सामग्री</label>
+                        <label for="textContent" class="lang-content lang-mr" data-lang="mr">सामग्री</label>
+                        <label for="textContent" class="lang-content lang-en" data-lang="en">Content</label>
+                        <div style="border: 1px solid var(--gray-light); border-radius: 10px; padding: 10px; min-height: 200px; background-color: var(--off-white);">
+                            <div style="border-bottom: 1px solid var(--gray-light); padding-bottom: 10px; margin-bottom: 10px;">
+                                <button style="background: none; border: none; padding: 5px 10px; cursor: pointer;"><i class="fas fa-bold"></i></button>
+                                <button style="background: none; border: none; padding: 5px 10px; cursor: pointer;"><i class="fas fa-italic"></i></button>
+                                <button style="background: none; border: none; padding: 5px 10px; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
+                                <button style="background: none; border: none; padding: 5px 10px; cursor: pointer;"><i class="fas fa-link"></i></button>
+                            </div>
+                            <textarea id="textContent" class="form-control" rows="8" placeholder="अपना ब्लॉग/लेख यहाँ लिखें..." style="border: none; background: none; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="textCategory" class="lang-content active lang-hi" data-lang="hi">श्रेणी</label>
+                        <label for="textCategory" class="lang-content lang-mr" data-lang="mr">वर्ग</label>
+                        <label for="textCategory" class="lang-content lang-en" data-lang="en">Category</label>
+                        <select id="textCategory" class="form-control">
+                            <option value="">श्रेणी चुनें</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="textLanguage" class="lang-content active lang-hi" data-lang="hi">भाषा</label>
+                        <label for="textLanguage" class="lang-content lang-mr" data-lang="mr">भाषा</label>
+                        <label for="textLanguage" class="lang-content lang-en" data-lang="en">Language</label>
+                        <select id="textLanguage" class="form-control">
+                            <option value="hi">हिन्दी</option>
+                            <option value="mr">मराठी</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="lang-content active lang-hi" data-lang="hi">स्वीकृति के लिए सबमिट करें</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मान्यतेसाठी सबमिट करा</span>
+                        <span class="lang-content lang-en" data-lang="en">Submit for Approval</span>
+                    </button>
                 </div>
-                
-                <button type="submit" class="btn btn-success" style="width: 100%;">
-                    <span class="lang-content active" data-lang="hi">स्वीकृति के लिए सबमिट करें</span>
-                    <span class="lang-content" data-lang="mr">मंजुरीसाठी सबमिट करा</span>
-                    <span class="lang-content" data-lang="en">Submit for Approval</span>
-                </button>
-            </form>
+            </div>
         </div>
     </div>
 
-    <!-- Admin Dashboard Modal -->
-    <div class="modal-overlay" id="adminDashboardModal">
-        <div class="modal" style="max-width: 1200px; padding: 0;">
-            <button class="close-modal" id="closeAdminModal">&times;</button>
-            
-            <div class="dashboard">
-                <div class="sidebar">
-                    <div style="padding: 30px; border-bottom: 1px solid var(--gray);">
-                        <h3 style="color: var(--green);">
-                            <span class="lang-content active" data-lang="hi">प्रशासक डैशबोर्ड</span>
-                            <span class="lang-content" data-lang="mr">प्रशासक डॅशबोर्ड</span>
-                            <span class="lang-content" data-lang="en">Admin Dashboard</span>
-                        </h3>
-                    </div>
-                    <ul class="sidebar-nav">
-                        <li><a href="#admin-dashboard" class="active">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <span class="lang-content active" data-lang="hi">डैशबोर्ड</span>
-                            <span class="lang-content" data-lang="mr">डॅशबोर्ड</span>
-                            <span class="lang-content" data-lang="en">Dashboard</span>
-                        </a></li>
-                        <li><a href="#admin-pending">
-                            <i class="fas fa-clock"></i>
-                            <span class="lang-content active" data-lang="hi">स्वीकृति प्रतीक्षित</span>
-                            <span class="lang-content" data-lang="mr">मंजुरी प्रतीक्षित</span>
-                            <span class="lang-content" data-lang="en">Pending Approvals</span>
-                            <span class="badge" style="background: var(--saffron); color: white; border-radius: 10px; padding: 2px 8px; font-size: 0.8rem; margin-left: 10px;">3</span>
-                        </a></li>
-                        <li><a href="#admin-content">
-                            <i class="fas fa-book"></i>
-                            <span class="lang-content active" data-lang="hi">सभी सामग्री</span>
-                            <span class="lang-content" data-lang="mr">सर्व सामग्री</span>
-                            <span class="lang-content" data-lang="en">All Content</span>
-                        </a></li>
-                        <li><a href="#admin-users">
-                            <i class="fas fa-users"></i>
-                            <span class="lang-content active" data-lang="hi">उपयोगकर्ता</span>
-                            <span class="lang-content" data-lang="mr">वापरकर्ते</span>
-                            <span class="lang-content" data-lang="en">Users</span>
-                        </a></li>
-                        <li><a href="#admin-settings">
-                            <i class="fas fa-cog"></i>
-                            <span class="lang-content active" data-lang="hi">सेटिंग्स</span>
-                            <span class="lang-content" data-lang="mr">सेटिंग्ज</span>
-                            <span class="lang-content" data-lang="en">Settings</span>
-                        </a></li>
-                    </ul>
-                </div>
-                
-                <div class="main-content">
-                    <div class="lang-content active" data-lang="hi">
-                        <h2 style="margin-bottom: 30px;">डैशबोर्ड ओवरव्यू</h2>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h2 style="margin-bottom: 30px;">डॅशबोर्ड ओव्हरव्ह्यू</h2>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h2 style="margin-bottom: 30px;">Dashboard Overview</h2>
+    <!-- Admin Dashboard -->
+    <div class="modal" id="adminDashboard">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header">
+                <h3 class="lang-content active lang-hi" data-lang="hi">व्यवस्थापक डैशबोर्ड</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">प्रशासक डॅशबोर्ड</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Admin Dashboard</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-container">
+                    <div class="admin-sidebar">
+                        <div class="admin-logo">
+                            <i class="fas fa-spa"></i>
+                            <span>Swayam</span>
+                        </div>
+                        <ul class="admin-nav">
+                            <li><a href="#adminDashboard" class="active"><i class="fas fa-tachometer-alt"></i> <span class="lang-content active lang-hi" data-lang="hi">डैशबोर्ड</span><span class="lang-content lang-mr" data-lang="mr">डॅशबोर्ड</span><span class="lang-content lang-en" data-lang="en">Dashboard</span></a></li>
+                            <li><a href="#pendingApprovals"><i class="fas fa-clock"></i> <span class="lang-content active lang-hi" data-lang="hi">लंबित स्वीकृतियाँ</span><span class="lang-content lang-mr" data-lang="mr">प्रलंबित मान्यता</span><span class="lang-content lang-en" data-lang="en">Pending Approvals</span></a></li>
+                            <li><a href="#manageContent"><i class="fas fa-file-alt"></i> <span class="lang-content active lang-hi" data-lang="hi">सामग्री प्रबंधन</span><span class="lang-content lang-mr" data-lang="mr">सामग्री व्यवस्थापन</span><span class="lang-content lang-en" data-lang="en">Content Management</span></a></li>
+                            <li><a href="#manageUsers"><i class="fas fa-users"></i> <span class="lang-content active lang-hi" data-lang="hi">उपयोगकर्ता प्रबंधन</span><span class="lang-content lang-mr" data-lang="mr">वापरकर्ते व्यवस्थापन</span><span class="lang-content lang-en" data-lang="en">User Management</span></a></li>
+                            <li><a href="#retreatManagement"><i class="fas fa-mountain"></i> <span class="lang-content active lang-hi" data-lang="hi">रिट्रीट प्रबंधन</span><span class="lang-content lang-mr" data-lang="mr">रिट्रीट व्यवस्थापन</span><span class="lang-content lang-en" data-lang="en">Retreat Management</span></a></li>
+                            <li><a href="#languageManagement"><i class="fas fa-language"></i> <span class="lang-content active lang-hi" data-lang="hi">भाषा प्रबंधन</span><span class="lang-content lang-mr" data-lang="mr">भाषा व्यवस्थापन</span><span class="lang-content lang-en" data-lang="en">Language Management</span></a></li>
+                        </ul>
                     </div>
                     
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-number">1,248</div>
-                            <div class="lang-content active" data-lang="hi">कुल उपयोगकर्ता</div>
-                            <div class="lang-content" data-lang="mr">एकूण वापरकर्ते</div>
-                            <div class="lang-content" data-lang="en">Total Users</div>
+                    <div class="admin-main">
+                        <div class="admin-header">
+                            <h1 class="lang-content active lang-hi" data-lang="hi">डैशबोर्ड अवलोकन</h1>
+                            <h1 class="lang-content lang-mr" data-lang="mr">डॅशबोर्ड विहंगावलोकन</h1>
+                            <h1 class="lang-content lang-en" data-lang="en">Dashboard Overview</h1>
+                            <div>
+                                <span class="lang-content active lang-hi" data-lang="hi">अंतिम लॉगिन: आज 10:30 AM</span>
+                                <span class="lang-content lang-mr" data-lang="mr">शेवटचा लॉगिन: आज 10:30 AM</span>
+                                <span class="lang-content lang-en" data-lang="en">Last login: Today 10:30 AM</span>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">3</div>
-                            <div class="lang-content active" data-lang="hi">स्वीकृति प्रतीक्षित</div>
-                            <div class="lang-content" data-lang="mr">मंजुरी प्रतीक्षित</div>
-                            <div class="lang-content" data-lang="en">Pending Approvals</div>
+                        
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <h3 class="lang-content active lang-hi" data-lang="hi">कुल उपयोगकर्ता</h3>
+                                <h3 class="lang-content lang-mr" data-lang="mr">एकूण वापरकर्ते</h3>
+                                <h3 class="lang-content lang-en" data-lang="en">Total Users</h3>
+                                <div class="stat-number">1,247</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <h3 class="lang-content active lang-hi" data-lang="hi">लंबित सबमिशन</h3>
+                                <h3 class="lang-content lang-mr" data-lang="mr">प्रलंबित सबमिशन</h3>
+                                <h3 class="lang-content lang-en" data-lang="en">Pending Submissions</h3>
+                                <div class="stat-number">23</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <h3 class="lang-content active lang-hi" data-lang="hi">स्वीकृत सामग्री</h3>
+                                <h3 class="lang-content lang-mr" data-lang="mr">मान्य सामग्री</h3>
+                                <h3 class="lang-content lang-en" data-lang="en">Approved Content</h3>
+                                <div class="stat-number">456</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <h3 class="lang-content active lang-hi" data-lang="hi">कहानियाँ गणना</h3>
+                                <h3 class="lang-content lang-mr" data-lang="mr">कथा संख्या</h3>
+                                <h3 class="lang-content lang-en" data-lang="en">Stories Count</h3>
+                                <div class="stat-number">189</div>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">547</div>
-                            <div class="lang-content active" data-lang="hi">स्वीकृत पाठ</div>
-                            <div class="lang-content" data-lang="mr">मंजूर धडे</div>
-                            <div class="lang-content" data-lang="en">Approved Lessons</div>
+                        
+                        <h2 style="color: var(--green); margin-bottom: 20px;" class="lang-content active lang-hi" data-lang="hi">लंबित स्वीकृतियाँ</h2>
+                        <h2 style="color: var(--green); margin-bottom: 20px;" class="lang-content lang-mr" data-lang="mr">प्रलंबित मान्यता</h2>
+                        <h2 style="color: var(--green); margin-bottom: 20px;" class="lang-content lang-en" data-lang="en">Pending Approvals</h2>
+                        
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th class="lang-content active lang-hi" data-lang="hi">उपयोगकर्ता नाम</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">वापरकर्ता नाव</th>
+                                        <th class="lang-content lang-en" data-lang="en">User Name</th>
+                                        <th>ईमेल</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">शीर्षक</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">शीर्षक</th>
+                                        <th class="lang-content lang-en" data-lang="en">Title</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">प्रकार</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">प्रकार</th>
+                                        <th class="lang-content lang-en" data-lang="en">Type</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">श्रेणी</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">वर्ग</th>
+                                        <th class="lang-content lang-en" data-lang="en">Category</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">तारीख</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">तारीख</th>
+                                        <th class="lang-content lang-en" data-lang="en">Date</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">स्थिति</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">स्थिती</th>
+                                        <th class="lang-content lang-en" data-lang="en">Status</th>
+                                        <th class="lang-content active lang-hi" data-lang="hi">कार्रवाई</th>
+                                        <th class="lang-content lang-mr" data-lang="mr">कृती</th>
+                                        <th class="lang-content lang-en" data-lang="en">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>राजेश कुमार</td>
+                                        <td>rajesh@example.com</td>
+                                        <td>प्रातः ध्यान के सरल मंत्र</td>
+                                        <td><i class="fas fa-music"></i> ऑडियो</td>
+                                        <td>मन और ध्यान</td>
+                                        <td>2023-10-15</td>
+                                        <td><span class="status-badge status-pending">लंबित</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn action-view"><i class="fas fa-eye"></i> देखें</button>
+                                                <button class="action-btn action-approve"><i class="fas fa-check"></i> स्वीकार</button>
+                                                <button class="action-btn action-reject"><i class="fas fa-times"></i> अस्वीकार</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>प्रिया शर्मा</td>
+                                        <td>priya@example.com</td>
+                                        <td>कैसे बनाएं स्वयं का मंडला</td>
+                                        <td><i class="fas fa-video"></i> वीडियो</td>
+                                        <td>कला और रचनात्मकता</td>
+                                        <td>2023-10-14</td>
+                                        <td><span class="status-badge status-pending">लंबित</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn action-view"><i class="fas fa-eye"></i> देखें</button>
+                                                <button class="action-btn action-approve"><i class="fas fa-check"></i> स्वीकार</button>
+                                                <button class="action-btn action-reject"><i class="fas fa-times"></i> अस्वीकार</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>अमित पाटिल</td>
+                                        <td>amit@example.com</td>
+                                        <td>असफलता से सीखने के 5 सूत्र</td>
+                                        <td><i class="fas fa-file-alt"></i> पाठ</td>
+                                        <td>जीवन के सबक</td>
+                                        <td>2023-10-13</td>
+                                        <td><span class="status-badge status-pending">लंबित</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn action-view"><i class="fas fa-eye"></i> देखें</button>
+                                                <button class="action-btn action-approve"><i class="fas fa-check"></i> स्वीकार</button>
+                                                <button class="action-btn action-reject"><i class="fas fa-times"></i> अस्वीकार</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>सुमन देशपांडे</td>
+                                        <td>suman@example.com</td>
+                                        <td>प्रकृति की आवाज़ें</td>
+                                        <td><i class="fas fa-music"></i> ऑडियो</td>
+                                        <td>मन और ध्यान</td>
+                                        <td>2023-10-12</td>
+                                        <td><span class="status-badge status-pending">लंबित</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn action-view"><i class="fas fa-eye"></i> देखें</button>
+                                                <button class="action-btn action-approve"><i class="fas fa-check"></i> स्वीकार</button>
+                                                <button class="action-btn action-reject"><i class="fas fa-times"></i> अस्वीकार</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">892</div>
-                            <div class="lang-content active" data-lang="hi">कुल सबमिशन</div>
-                            <div class="lang-content" data-lang="mr">एकूण सबमिशन</div>
-                            <div class="lang-content" data-lang="en">Total Submissions</div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i>
+                                <span class="lang-content active lang-hi" data-lang="hi">रिपोर्ट डाउनलोड करें</span>
+                                <span class="lang-content lang-mr" data-lang="mr">अहवाल डाउनलोड करा</span>
+                                <span class="lang-content lang-en" data-lang="en">Download Report</span>
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-cog"></i>
+                                <span class="lang-content active lang-hi" data-lang="hi">सेटिंग्स</span>
+                                <span class="lang-content lang-mr" data-lang="mr">सेटिंग्ज</span>
+                                <span class="lang-content lang-en" data-lang="en">Settings</span>
+                            </button>
                         </div>
                     </div>
-                    
-                    <div class="lang-content active" data-lang="hi">
-                        <h3 style="margin: 40px 0 20px;">स्वीकृति प्रतीक्षित सामग्री</h3>
-                    </div>
-                    <div class="lang-content" data-lang="mr">
-                        <h3 style="margin: 40px 0 20px;">मंजुरी प्रतीक्षित सामग्री</h3>
-                    </div>
-                    <div class="lang-content" data-lang="en">
-                        <h3 style="margin: 40px 0 20px;">Pending Approval Content</h3>
-                    </div>
-                    
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">उपयोगकर्ता नाम</span>
-                                        <span class="lang-content" data-lang="mr">वापरकर्ता नाव</span>
-                                        <span class="lang-content" data-lang="en">User Name</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">ईमेल</span>
-                                        <span class="lang-content" data-lang="mr">ईमेल</span>
-                                        <span class="lang-content" data-lang="en">Email</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">शीर्षक</span>
-                                        <span class="lang-content" data-lang="mr">शीर्षक</span>
-                                        <span class="lang-content" data-lang="en">Title</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">प्रकार</span>
-                                        <span class="lang-content" data-lang="mr">प्रकार</span>
-                                        <span class="lang-content" data-lang="en">Type</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">श्रेणी</span>
-                                        <span class="lang-content" data-lang="mr">श्रेणी</span>
-                                        <span class="lang-content" data-lang="en">Category</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">दिनांक</span>
-                                        <span class="lang-content" data-lang="mr">तारीख</span>
-                                        <span class="lang-content" data-lang="en">Date</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-content active" data-lang="hi">कार्रवाई</span>
-                                        <span class="lang-content" data-lang="mr">क्रिया</span>
-                                        <span class="lang-content" data-lang="en">Action</span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>राहुल शर्मा</td>
-                                    <td>rahul@example.com</td>
-                                    <td>
-                                        <span class="lang-content active" data-lang="hi">दैनिक ध्यान अभ्यास</span>
-                                        <span class="lang-content" data-lang="mr">दैनंदिन ध्यान सराव</span>
-                                        <span class="lang-content" data-lang="en">Daily Meditation Practice</span>
-                                    </td>
-                                    <td>
-                                        <span class="content-type audio">
-                                            <i class="fas fa-headphones"></i> 
-                                            <span class="lang-content active" data-lang="hi">ऑडियो</span>
-                                            <span class="lang-content" data-lang="mr">ऑडिओ</span>
-                                            <span class="lang-content" data-lang="en">Audio</span>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span class="lang-content active" data-lang="hi">मन और शांति</span>
-                                        <span class="lang-content" data-lang="mr">मन आणि शांती</span>
-                                        <span class="lang-content" data-lang="en">Mind & Peace</span>
-                                    </td>
-                                    <td>2023-11-15</td>
-                                    <td>
-                                        <button class="btn-small" style="margin-right: 5px;">देखें</button>
-                                        <button class="btn-small btn-success" style="margin-right: 5px;">स्वीकारें</button>
-                                        <button class="btn-small" style="background: #f44336; color: white;">अस्वीकारें</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>प्रिया पाटील</td>
-                                    <td>priya@example.com</td>
-                                    <td>
-                                        <span class="lang-content active" data-lang="hi">सकारात्मक सोच की शक्ति</span>
-                                        <span class="lang-content" data-lang="mr">सकारात्मक विचारांची शक्ती</span>
-                                        <span class="lang-content" data-lang="en">Power of Positive Thinking</span>
-                                    </td>
-                                    <td>
-                                        <span class="content-type">
-                                            <i class="fas fa-file-alt"></i> 
-                                            <span class="lang-content active" data-lang="hi">टेक्स्ट</span>
-                                            <span class="lang-content" data-lang="mr">मजकूर</span>
-                                            <span class="lang-content" data-lang="en">Text</span>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span class="lang-content active" data-lang="hi">प्रेरणा</span>
-                                        <span class="lang-content" data-lang="mr">प्रेरणा</span>
-                                        <span class="lang-content" data-lang="en">Motivation</span>
-                                    </td>
-                                    <td>2023-11-14</td>
-                                    <td>
-                                        <button class="btn-small" style="margin-right: 5px;">देखें</button>
-                                        <button class="btn-small btn-success" style="margin-right: 5px;">स्वीकारें</button>
-                                        <button class="btn-small" style="background: #f44336; color: white;">अस्वीकारें</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    
-                    <!-- Empty State Example (commented out) -->
-                    <!--
-                    <div class="empty-state">
-                        <div class="empty-icon">
-                            <i class="fas fa-inbox"></i>
-                        </div>
-                        <h3>No pending approvals</h3>
-                        <p>All content has been reviewed and approved.</p>
-                    </div>
-                    -->
                 </div>
             </div>
         </div>
@@ -1684,268 +1792,552 @@
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div>
-                    <div class="footer-heading devanagari">स्वयंनाशिक</div>
-                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">
-                        <span class="lang-content active" data-lang="hi">जीवन के लिए सरल, आसान और सीधे सबक</span>
-                        <span class="lang-content" data-lang="mr">जीवनासाठी सोपे, सरळ आणि थेट धडे</span>
-                        <span class="lang-content" data-lang="en">Simple, Easy and Straight Lessons for Life</span>
-                    </p>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-spa"></i>
+                    <span>Swayam</span>
                 </div>
+                <p class="lang-content active lang-hi" data-lang="hi">स्वयं एक गैर-व्यावसायिक, आध्यात्मिक ज्ञान-साझाकरण मंच है जो लोगों को उनके स्व से फिर से जुड़ने में मदद करता है।</p>
+                <p class="lang-content lang-mr" data-lang="mr">स्वयं हा एक नॉन-कॉमर्शियल, आध्यात्मिक ज्ञान-सामायिकरण प्लॅटफॉर्म आहे जो लोकांना त्यांच्या स्वतःशी पुन्हा जोडण्यास मदत करतो.</p>
+                <p class="lang-content lang-en" data-lang="en">Swayam is a non-commercial, spiritual knowledge-sharing platform that helps people reconnect with their self.</p>
                 
-                <div>
-                    <div class="footer-heading">
-                        <span class="lang-content active" data-lang="hi">लिंक</span>
-                        <span class="lang-content" data-lang="mr">दुवे</span>
-                        <span class="lang-content" data-lang="en">Links</span>
-                    </div>
-                    <ul class="footer-links">
-                        <li><a href="#home">
-                            <span class="lang-content active" data-lang="hi">होम</span>
-                            <span class="lang-content" data-lang="mr">मुख्यपृष्ठ</span>
-                            <span class="lang-content" data-lang="en">Home</span>
-                        </a></li>
-                        <li><a href="#lessons">
-                            <span class="lang-content active" data-lang="hi">पाठ</span>
-                            <span class="lang-content" data-lang="mr">धडे</span>
-                            <span class="lang-content" data-lang="en">Lessons</span>
-                        </a></li>
-                        <li><a href="#categories">
-                            <span class="lang-content active" data-lang="hi">श्रेणियाँ</span>
-                            <span class="lang-content" data-lang="mr">श्रेण्या</span>
-                            <span class="lang-content" data-lang="en">Categories</span>
-                        </a></li>
-                        <li><a href="#share">
-                            <span class="lang-content active" data-lang="hi">अनुभव साझा करें</span>
-                            <span class="lang-content" data-lang="mr">अनुभव शेअर करा</span>
-                            <span class="lang-content" data-lang="en">Share Experience</span>
-                        </a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <div class="footer-heading">
-                        <span class="lang-content active" data-lang="hi">संपर्क</span>
-                        <span class="lang-content" data-lang="mr">संपर्क</span>
-                        <span class="lang-content" data-lang="en">Contact</span>
-                    </div>
-                    <ul class="footer-links">
-                        <li><a href="mailto:hello@swayamnashik.com">
-                            <i class="fas fa-envelope"></i> hello@swayamnashik.com
-                        </a></li>
-                        <li><a href="#">
-                            <i class="fas fa-shield-alt"></i>
-                            <span class="lang-content active" data-lang="hi">गोपनीयता नीति</span>
-                            <span class="lang-content" data-lang="mr">गोपनीयता धोरण</span>
-                            <span class="lang-content" data-lang="en">Privacy Policy</span>
-                        </a></li>
-                        <li><a href="#">
-                            <i class="fas fa-file-contract"></i>
-                            <span class="lang-content active" data-lang="hi">सेवा की शर्तें</span>
-                            <span class="lang-content" data-lang="mr">सेवा अटी</span>
-                            <span class="lang-content" data-lang="en">Terms of Service</span>
-                        </a></li>
-                    </ul>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
             
-            <div class="copyright">
-                <span class="lang-content active" data-lang="hi">© 2023 स्वयंनाशिक। सभी सामग्री प्रकाशन से पहले प्रशासक द्वारा सत्यापित की जाती है।</span>
-                <span class="lang-content" data-lang="mr">© 2023 स्वयंनाशिक। सर्व सामग्री प्रकाशनापूर्वी प्रशासकाद्वारे सत्यापित केली जाते.</span>
-                <span class="lang-content" data-lang="en">© 2023 SwayamNashik. All content is verified by administrators before publishing.</span>
+            <div class="footer-links">
+                <h3 class="lang-content active lang-hi" data-lang="hi">लिंक</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">दुवे</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Links</h3>
+                <ul>
+                    <li><a href="#home" class="lang-content active lang-hi" data-lang="hi">होम</a>
+                        <a href="#home" class="lang-content lang-mr" data-lang="mr">होम</a>
+                        <a href="#home" class="lang-content lang-en" data-lang="en">Home</a>
+                    </li>
+                    <li><a href="#about" class="lang-content active lang-hi" data-lang="hi">हमारे बारे में</a>
+                        <a href="#about" class="lang-content lang-mr" data-lang="mr">आमच्याबद्दल</a>
+                        <a href="#about" class="lang-content lang-en" data-lang="en">About</a>
+                    </li>
+                    <li><a href="#categories" class="lang-content active lang-hi" data-lang="hi">श्रेणियाँ</a>
+                        <a href="#categories" class="lang-content lang-mr" data-lang="mr">वर्ग</a>
+                        <a href="#categories" class="lang-content lang-en" data-lang="en">Categories</a>
+                    </li>
+                    <li><a href="#retreat" class="lang-content active lang-hi" data-lang="hi">रिट्रीट</a>
+                        <a href="#retreat" class="lang-content lang-mr" data-lang="mr">रिट्रीट</a>
+                        <a href="#retreat" class="lang-content lang-en" data-lang="en">Retreat</a>
+                    </li>
+                </ul>
             </div>
+            
+            <div class="footer-links">
+                <h3 class="lang-content active lang-hi" data-lang="hi">श्रेणियाँ</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">वर्ग</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Categories</h3>
+                <ul>
+                    <li><a href="#" class="lang-content active lang-hi" data-lang="hi">मन और ध्यान</a>
+                        <a href="#" class="lang-content lang-mr" data-lang="mr">मन आणि ध्यान</a>
+                        <a href="#" class="lang-content lang-en" data-lang="en">Mind & Meditation</a>
+                    </li>
+                    <li><a href="#" class="lang-content active lang-hi" data-lang="hi">युवा विकास</a>
+                        <a href="#" class="lang-content lang-mr" data-lang="mr">युवक विकास</a>
+                        <a href="#" class="lang-content lang-en" data-lang="en">Youth Development</a>
+                    </li>
+                    <li><a href="#" class="lang-content active lang-hi" data-lang="hi">जीवन के सबक</a>
+                        <a href="#" class="lang-content lang-mr" data-lang="mr">जीवनाचे धडे</a>
+                        <a href="#" class="lang-content lang-en" data-lang="en">Life Lessons</a>
+                    </li>
+                    <li><a href="#" class="lang-content active lang-hi" data-lang="hi">कला और रचनात्मकता</a>
+                        <a href="#" class="lang-content lang-mr" data-lang="mr">कला आणि सर्जनशीलता</a>
+                        <a href="#" class="lang-content lang-en" data-lang="en">Art & Creativity</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3 class="lang-content active lang-hi" data-lang="hi">संपर्क</h3>
+                <h3 class="lang-content lang-mr" data-lang="mr">संपर्क</h3>
+                <h3 class="lang-content lang-en" data-lang="en">Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> contact@swayam.org</li>
+                    <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 
+                        <span class="lang-content active lang-hi" data-lang="hi">मुंबई, भारत</span>
+                        <span class="lang-content lang-mr" data-lang="mr">मुंबई, भारत</span>
+                        <span class="lang-content lang-en" data-lang="en">Mumbai, India</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p class="lang-content active lang-hi" data-lang="hi">© 2023 स्वयं - जीवन के लिए सरल, आसान और सीधे सबक। सभी अधिकार सुरक्षित।</p>
+            <p class="lang-content lang-mr" data-lang="mr">© 2023 स्वयं - जीवनासाठी सोपे, सरळ आणि थेट धडे. सर्व हक्क राखीव.</p>
+            <p class="lang-content lang-en" data-lang="en">© 2023 Swayam - Simple, Easy and Straight Lessons for Life. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Language Switching System
-        const langBtns = document.querySelectorAll('.lang-btn');
-        const langContents = document.querySelectorAll('.lang-content');
+        // Current language
+        let currentLang = 'hi';
         
-        langBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const lang = this.getAttribute('data-lang');
-                
-                // Update active button
-                langBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                
-                // Show content for selected language
-                langContents.forEach(content => {
-                    content.classList.remove('active');
-                    if (content.getAttribute('data-lang') === lang) {
-                        content.classList.add('active');
-                    }
-                });
-            });
-        });
-        
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navMenu = document.getElementById('navMenu');
-        
-        mobileMenuBtn.addEventListener('click', function() {
-            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
-            
-            if (navMenu.style.display === 'flex') {
-                navMenu.style.flexDirection = 'column';
-                navMenu.style.position = 'absolute';
-                navMenu.style.top = '70px';
-                navMenu.style.right = '20px';
-                navMenu.style.backgroundColor = 'white';
-                navMenu.style.padding = '25px';
-                navMenu.style.boxShadow = '0 15px 40px rgba(0,0,0,0.1)';
-                navMenu.style.borderRadius = '12px';
-                navMenu.style.gap = '20px';
-                navMenu.style.width = '220px';
-                navMenu.style.zIndex = '1001';
-            }
-        });
-        
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (navMenu.style.display === 'flex' && 
-                !navMenu.contains(e.target) && 
-                !mobileMenuBtn.contains(e.target)) {
-                navMenu.style.display = 'none';
-            }
-        });
-        
-        // Content Filtering
-        const filterTabs = document.querySelectorAll('.filter-tab');
-        const contentCards = document.querySelectorAll('.content-card');
-        
-        filterTabs.forEach(tab => {
-            tab.addEventListener('click', function() {
-                // Remove active class from all tabs
-                filterTabs.forEach(t => t.classList.remove('active'));
-                
-                // Add active class to clicked tab
-                this.classList.add('active');
-                
-                const filter = this.getAttribute('data-filter');
-                
-                // Show/hide content based on filter
-                contentCards.forEach(card => {
-                    if (filter === 'all') {
-                        card.style.display = 'flex';
-                    } else {
-                        const type = card.getAttribute('data-type');
-                        if (filter === type) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    }
-                });
-            });
-        });
-        
-        // Modal Management
-        const submissionModal = document.getElementById('submissionModal');
-        const adminDashboardModal = document.getElementById('adminDashboardModal');
-        const openSubmissionModalBtn = document.getElementById('openSubmissionModalBtn');
-        const openSubmissionModalLink = document.getElementById('openSubmissionModal');
-        const openAdminDashboardLink = document.getElementById('openAdminDashboard');
-        const closeSubmissionModal = document.getElementById('closeSubmissionModal');
-        const closeAdminModal = document.getElementById('closeAdminModal');
-        
-        // Open Submission Modal
-        openSubmissionModalBtn.addEventListener('click', () => {
-            submissionModal.style.display = 'flex';
-        });
-        
-        openSubmissionModalLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            submissionModal.style.display = 'flex';
-        });
-        
-        // Open Admin Dashboard Modal
-        openAdminDashboardLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            adminDashboardModal.style.display = 'flex';
-        });
-        
-        // Close Modals
-        closeSubmissionModal.addEventListener('click', () => {
-            submissionModal.style.display = 'none';
-        });
-        
-        closeAdminModal.addEventListener('click', () => {
-            adminDashboardModal.style.display = 'none';
-        });
-        
-        // Close modals when clicking outside
-        window.addEventListener('click', (e) => {
-            if (e.target === submissionModal) {
-                submissionModal.style.display = 'none';
-            }
-            if (e.target === adminDashboardModal) {
-                adminDashboardModal.style.display = 'none';
-            }
-        });
-        
-        // Format Selection in Submission Form
-        const formatOptions = document.querySelectorAll('.format-option');
-        const formatInput = document.getElementById('format');
-        
-        formatOptions.forEach(option => {
-            option.addEventListener('click', function() {
-                formatOptions.forEach(o => o.classList.remove('selected'));
-                this.classList.add('selected');
-                formatInput.value = this.getAttribute('data-format');
-            });
-        });
-        
-        // Form Submission
-        const submissionForm = document.getElementById('submissionForm');
-        
-        submissionForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const title = document.getElementById('title').value;
-            const format = formatInput.value;
-            
-            // Show success message
-            alert('Content submitted successfully! It is now pending admin approval.');
-            
-            // Close modal and reset form
-            submissionModal.style.display = 'none';
-            submissionForm.reset();
-            formatOptions.forEach(o => o.classList.remove('selected'));
-            formatInput.value = '';
-        });
-        
-        // Smooth Scrolling for Anchor Links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                
-                // Skip if it's a modal trigger
-                if (href === '#share' || href === '#admin') {
-                    return;
-                }
-                
-                e.preventDefault();
-                
-                const targetElement = document.querySelector(href);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language switcher
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
                     
-                    // Close mobile menu if open
-                    navMenu.style.display = 'none';
+                    // Update active button
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update body font class
+                    document.body.classList.remove('lang-hi', 'lang-mr', 'lang-en');
+                    document.body.classList.add(`lang-${lang}`);
+                });
+            });
+            
+            // Initialize categories
+            initializeCategories();
+            
+            // Initialize content
+            initializeContent();
+            
+            // Initialize stories
+            initializeStories();
+            
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    
+                    // Update active tab
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter content
+                    filterContent(type);
+                });
+            });
+            
+            // Mobile menu
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Close mobile menu on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    nav.style.display = '';
                 }
+            });
+            
+            // Modal functionality
+            const submitModal = document.getElementById('submitModal');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const openSubmitModalBtn = document.getElementById('openSubmitModal');
+            const openAdminDashboardBtn = document.getElementById('openAdminDashboard');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            // Open submit modal
+            openSubmitModalBtn.addEventListener('click', function() {
+                submitModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Open admin dashboard
+            openAdminDashboardBtn.addEventListener('click', function() {
+                adminDashboard.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close modals
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    submitModal.classList.remove('active');
+                    adminDashboard.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === submitModal) {
+                    submitModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+                if (event.target === adminDashboard) {
+                    adminDashboard.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Form tabs
+            const formTabs = document.querySelectorAll('.form-tab');
+            const formSteps = document.querySelectorAll('.form-step');
+            
+            formTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const step = this.getAttribute('data-step');
+                    
+                    // Update active tab
+                    formTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding form
+                    formSteps.forEach(stepElement => {
+                        stepElement.classList.remove('active');
+                        if (stepElement.id === `${step}Form`) {
+                            stepElement.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Populate category dropdowns
+            populateCategoryDropdowns();
+            
+            // Upload area interactions
+            const uploadAreas = document.querySelectorAll('.upload-area');
+            uploadAreas.forEach(area => {
+                area.addEventListener('click', function() {
+                    alert('File upload dialog would open here. In a real application, this would allow you to select files from your device.');
+                });
+            });
+            
+            // Admin table actions
+            const approveButtons = document.querySelectorAll('.action-approve');
+            const rejectButtons = document.querySelectorAll('.action-reject');
+            const viewButtons = document.querySelectorAll('.action-view');
+            
+            approveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const statusCell = row.querySelector('.status-badge');
+                    statusCell.textContent = 'स्वीकृत';
+                    statusCell.className = 'status-badge status-approved';
+                    
+                    // Show success message
+                    alert('Content approved successfully!');
+                });
+            });
+            
+            rejectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const statusCell = row.querySelector('.status-badge');
+                    statusCell.textContent = 'अस्वीकृत';
+                    statusCell.className = 'status-badge status-rejected';
+                    
+                    // Show rejection message
+                    alert('Content rejected. User will be notified.');
+                });
+            });
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Content preview modal would open here. Admin can view full content before making decision.');
+                });
             });
         });
         
-        // Initialize with Hindi language
-        document.querySelector('.lang-btn[data-lang="hi"]').click();
+        // Switch language function
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Hide all language content
+            document.querySelectorAll('.lang-content').forEach(element => {
+                element.classList.remove('active');
+            });
+            
+            // Show content for selected language
+            document.querySelectorAll(`.lang-content[data-lang="${lang}"]`).forEach(element => {
+                element.classList.add('active');
+            });
+            
+            // Update category cards
+            updateCategoryContent();
+            
+            // Update content cards
+            updateContentCards();
+            
+            // Update story cards
+            updateStoryCards();
+            
+            // Update admin table headers
+            updateAdminTable();
+        }
+        
+        // Category data
+        const categories = {
+            hi: [
+                { id: 1, name: "मन और ध्यान", description: "ध्यान, माइंडफुलनेस और मानसिक शांति के तरीके", icon: "fas fa-brain" },
+                { id: 2, name: "कला और रचनात्मकता", description: "अभिव्यक्ति के रचनात्मक रूप और कला चिकित्सा", icon: "fas fa-palette" },
+                { id: 3, name: "युवा विकास", description: "युवाओं के लिए व्यक्तित्व और कौशल विकास", icon: "fas fa-users" },
+                { id: 4, name: "व्यक्तित्व निर्माण", description: "आत्मविश्वास, संचार और चरित्र विकास", icon: "fas fa-user-tie" },
+                { id: 5, name: "आध्यात्मिक यात्रा", description: "तीर्थयात्रा, प्रकृति और आंतरिक खोज यात्राएं", icon: "fas fa-mountain" },
+                { id: 6, name: "जीवन के सबक", description: "व्यावहारिक ज्ञान और अनुभव से सीख", icon: "fas fa-book-reader" },
+                { id: 7, name: "कल्याण और स्वास्थ्य", description: "होलिस्टिक स्वास्थ्य और तंदुरुस्ती प्रथाएं", icon: "fas fa-heartbeat" },
+                { id: 8, name: "पारिवारिक विरासत", description: "परिवार की कहानियां, परंपराएं और मूल्य", icon: "fas fa-home" },
+                { id: 9, name: "प्रेरणा", description: "जीवन बदलने वाली कहानियां और प्रेरणादायक विचार", icon: "fas fa-lightbulb" }
+            ],
+            mr: [
+                { id: 1, name: "मन आणि ध्यान", description: "ध्यान, मनःपूर्वकता आणि मानसिक शांतीचे मार्ग", icon: "fas fa-brain" },
+                { id: 2, name: "कला आणि सर्जनशीलता", description: "अभिव्यक्तीची सर्जनशील स्वरूपे आणि कला उपचार", icon: "fas fa-palette" },
+                { id: 3, name: "युवक विकास", description: "युवकांसाठी व्यक्तिमत्त्व आणि कौशल्य विकास", icon: "fas fa-users" },
+                { id: 4, name: "व्यक्तिमत्त्व बांधणी", description: "आत्मविश्वास, संवाद आणि चारित्र्य विकास", icon: "fas fa-user-tie" },
+                { id: 5, name: "आध्यात्मिक प्रवास", description: "तीर्थयात्रा, निसर्ग आणि अंतर्गत शोध यात्रा", icon: "fas fa-mountain" },
+                { id: 6, name: "जीवनाचे धडे", description: "व्यावहारिक ज्ञान आणि अनुभवातून शिक्षण", icon: "fas fa-book-reader" },
+                { id: 7, name: "कल्याण आणि आरोग्य", description: "समग्र आरोग्य आणि तंदुरुस्ती पद्धती", icon: "fas fa-heartbeat" },
+                { id: 8, name: "कौटुंबिक वारसा", description: "कुटुंब कथा, परंपरा आणि मूल्ये", icon: "fas fa-home" },
+                { id: 9, name: "प्रेरणा", description: "जीवन बदलणाऱ्या कथा आणि प्रेरणादायी विचार", icon: "fas fa-lightbulb" }
+            ],
+            en: [
+                { id: 1, name: "Mind & Meditation", description: "Meditation, mindfulness and mental peace techniques", icon: "fas fa-brain" },
+                { id: 2, name: "Art & Creativity", description: "Creative forms of expression and art therapy", icon: "fas fa-palette" },
+                { id: 3, name: "Youth Development", description: "Personality and skill development for youth", icon: "fas fa-users" },
+                { id: 4, name: "Personality Building", description: "Confidence, communication and character development", icon: "fas fa-user-tie" },
+                { id: 5, name: "Spiritual Travel", description: "Pilgrimages, nature and inner discovery journeys", icon: "fas fa-mountain" },
+                { id: 6, name: "Life Lessons", description: "Practical wisdom and learning from experience", icon: "fas fa-book-reader" },
+                { id: 7, name: "Wellness & Health", description: "Holistic health and wellness practices", icon: "fas fa-heartbeat" },
+                { id: 8, name: "Family Heritage", description: "Family stories, traditions and values", icon: "fas fa-home" },
+                { id: 9, name: "Inspiration", description: "Life-changing stories and inspirational thoughts", icon: "fas fa-lightbulb" }
+            ]
+        };
+        
+        // Initialize categories
+        function initializeCategories() {
+            const container = document.querySelector('.categories-container');
+            
+            // Get current language categories
+            const currentCategories = categories[currentLang];
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Create category cards
+            currentCategories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <h3>${category.name}</h3>
+                    <p>${category.description}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Update category content when language changes
+        function updateCategoryContent() {
+            const categoryNames = document.querySelectorAll('.category-card h3');
+            const categoryDescriptions = document.querySelectorAll('.category-card p');
+            
+            const currentCategories = categories[currentLang];
+            
+            categoryNames.forEach((name, index) => {
+                if (currentCategories[index]) {
+                    name.textContent = currentCategories[index].name;
+                }
+            });
+            
+            categoryDescriptions.forEach((desc, index) => {
+                if (currentCategories[index]) {
+                    desc.textContent = currentCategories[index].description;
+                }
+            });
+        }
+        
+        // Populate category dropdowns in forms
+        function populateCategoryDropdowns() {
+            const dropdowns = document.querySelectorAll('select[id$="Category"]');
+            const currentCategories = categories[currentLang];
+            
+            dropdowns.forEach(dropdown => {
+                // Clear existing options except the first one
+                while (dropdown.options.length > 1) {
+                    dropdown.remove(1);
+                }
+                
+                // Add category options
+                currentCategories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    dropdown.appendChild(option);
+                });
+            });
+        }
+        
+        // Content data
+        const contentItems = {
+            hi: [
+                { id: 1, type: "audio", title: "प्रातः ध्यान के सरल मंत्र", description: "सुबह की शुरुआत करने के लिए 10 मिनट का गाइडेड मेडिटेशन", category: "मन और ध्यान" },
+                { id: 2, type: "video", title: "कैसे बनाएं स्वयं का मंडला", description: "कला चिकित्सा के माध्यम से आत्म-अभिव्यक्ति का तरीका", category: "कला और रचनात्मकता" },
+                { id: 3, type: "text", title: "असफलता से सीखने के 5 सूत्र", description: "व्यक्तिगत अनुभव से प्राप्त जीवन के महत्वपूर्ण सबक", category: "जीवन के सबक" },
+                { id: 4, type: "audio", title: "प्रकृति की आवाज़ें", description: "वन और पक्षियों की आवाज़ों के साथ विश्राम ध्यान", category: "मन और ध्यान" },
+                { id: 5, type: "video", title: "युवाओं के लिए आत्मविश्वास बढ़ाने के उपाय", description: "व्यक्तित्व विकास पर व्यावहारिक सत्र", category: "युवा विकास" }
+            ],
+            mr: [
+                { id: 1, type: "audio", title: "सकाळच्या ध्यानाचे सोपे मंत्र", description: "सकाळ सुरु करण्यासाठी 10 मिनिटांचे मार्गदर्शित ध्यान", category: "मन आणि ध्यान" },
+                { id: 2, type: "video", title: "स्वतःचे मंडला कसे तयार करावे", description: "कला उपचाराद्वारे स्व-अभिव्यक्तीची पद्धत", category: "कला आणि सर्जनशीलता" },
+                { id: 3, type: "text", title: "अयशस्वीपणातून शिकण्याचे 5 सूत्र", description: "वैयक्तिक अनुभवातून मिळालेले महत्त्वाचे जीवन धडे", category: "जीवनाचे धडे" },
+                { id: 4, type: "audio", title: "निसर्गाचे आवाज", description: "वन आणि पक्ष्यांच्या आवाजासह विश्रांती ध्यान", category: "मन आणि ध्यान" },
+                { id: 5, type: "video", title: "युवकांसाठी आत्मविश्वास वाढवण्याचे उपाय", description: "व्यक्तिमत्त्व विकासावरील व्यावहारिक सत्र", category: "युवक विकास" }
+            ],
+            en: [
+                { id: 1, type: "audio", title: "Simple Mantras for Morning Meditation", description: "10-minute guided meditation to start your morning", category: "Mind & Meditation" },
+                { id: 2, type: "video", title: "How to Create Your Own Mandala", description: "Method of self-expression through art therapy", category: "Art & Creativity" },
+                { id: 3, type: "text", title: "5 Formulas to Learn from Failure", description: "Important life lessons gained from personal experience", category: "Life Lessons" },
+                { id: 4, type: "audio", title: "Sounds of Nature", description: "Relaxation meditation with forest and bird sounds", category: "Mind & Meditation" },
+                { id: 5, type: "video", title: "Ways to Boost Confidence for Youth", description: "Practical session on personality development", category: "Youth Development" }
+            ]
+        };
+        
+        // Initialize content
+        function initializeContent() {
+            const container = document.querySelector('.content-cards');
+            updateContentCards();
+        }
+        
+        // Update content cards
+        function updateContentCards() {
+            const container = document.querySelector('.content-cards');
+            container.innerHTML = '';
+            
+            const currentContent = contentItems[currentLang];
+            
+            currentContent.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.setAttribute('data-type', item.type);
+                
+                let typeIcon, typeText;
+                if (item.type === 'audio') {
+                    typeIcon = 'fas fa-music';
+                    typeText = currentLang === 'hi' ? 'ऑडियो' : currentLang === 'mr' ? 'ऑडिओ' : 'Audio';
+                } else if (item.type === 'video') {
+                    typeIcon = 'fas fa-video';
+                    typeText = currentLang === 'hi' ? 'वीडियो' : currentLang === 'mr' ? 'व्हिडिओ' : 'Video';
+                } else {
+                    typeIcon = 'fas fa-file-alt';
+                    typeText = currentLang === 'hi' ? 'पाठ' : currentLang === 'mr' ? 'मजकूर' : 'Text';
+                }
+                
+                card.innerHTML = `
+                    <div class="content-type">
+                        <i class="${typeIcon}"></i>
+                        <span>${typeText}</span>
+                    </div>
+                    <div class="content-details">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <div class="admin-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="lang-content active lang-hi" data-lang="hi">प्रशासक द्वारा स्वीकृत</span>
+                            <span class="lang-content lang-mr" data-lang="mr">प्रशासकाद्वारे मान्यता</span>
+                            <span class="lang-content lang-en" data-lang="en">Admin Approved</span>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: var(--green);">
+                            <i class="fas fa-tag"></i> ${item.category}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Filter content by type
+        function filterContent(type) {
+            const cards = document.querySelectorAll('.content-card');
+            
+            cards.forEach(card => {
+                if (type === 'all' || card.getAttribute('data-type') === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Stories data
+        const stories = {
+            hi: [
+                { id: 1, title: "हिमालय की यात्रा ने बदल दिया मेरा जीवन", description: "एक साधारण ट्रेक जो आध्यात्मिक जागृति में बदल गया और जीवन के प्रति मेरे नजरिए को हमेशा के लिए बदल दिया।", category: "आध्यात्मिक यात्रा" },
+                { id: 2, title: "कैसे मैंने अपने किशोर बेटे के साथ संबंध सुधारे", description: "एक माँ की कहानी जिसने धैर्य और समझ के साथ पीढ़ी के अंतर को पाटा।", category: "पारिवारिक विरासत" },
+                { id: 3, title: "कला ने दी मानसिक स्वास्थ्य को नई दिशा", description: "कला चिकित्सा के माध्यम से अवसाद और चिंता से उबरने की व्यक्तिगत यात्रा।", category: "कला और रचनात्मकता" }
+            ],
+            mr: [
+                { id: 1, title: "हिमालयाच्या प्रवासाने माझे जीवन बदलले", description: "एक साधा ट्रेक जो आध्यात्मिक जागृतीत बदलला आणि जीवनाकडे पाहण्याचा माझा दृष्टिकोन कायमचा बदलला.", category: "आध्यात्मिक प्रवास" },
+                { id: 2, title: "मी माझ्या किशोरवयीन मुलासोबतचे नाते कसे सुधारले", description: "एक आईची कथा जिने संयम आणि समज यांच्यासह पिढीतील अंतर पाडले.", category: "कौटुंबिक वारसा" },
+                { id: 3, title: "कलेने मानसिक आरोग्याला नवी दिशा दिली", description: "कला उपचाराद्वारे नैराश्य आणि चिंता वर मात करण्याचा वैयक्तिक प्रवास.", category: "कला आणि सर्जनशीलता" }
+            ],
+            en: [
+                { id: 1, title: "How a Himalayan Journey Changed My Life", description: "A simple trek that turned into spiritual awakening and forever changed my perspective on life.", category: "Spiritual Travel" },
+                { id: 2, title: "How I Improved Relationship With My Teenage Son", description: "A mother's story of bridging the generation gap with patience and understanding.", category: "Family Heritage" },
+                { id: 3, title: "Art Gave New Direction to Mental Health", description: "A personal journey of overcoming depression and anxiety through art therapy.", category: "Art & Creativity" }
+            ]
+        };
+        
+        // Initialize stories
+        function initializeStories() {
+            const container = document.querySelector('.stories-container');
+            updateStoryCards();
+        }
+        
+        // Update story cards
+        function updateStoryCards() {
+            const container = document.querySelector('.stories-container');
+            container.innerHTML = '';
+            
+            const currentStories = stories[currentLang];
+            
+            currentStories.forEach(story => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                
+                card.innerHTML = `
+                    <div class="story-img">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="story-content">
+                        <h3>${story.title}</h3>
+                        <p>${story.description}</p>
+                        <div style="margin-top: 15px; font-size: 0.9rem; color: var(--saffron);">
+                            <i class="fas fa-tag"></i> ${story.category}
+                        </div>
+                        <a href="#" class="read-more">
+                            <span class="lang-content active lang-hi" data-lang="hi">और पढ़ें</span>
+                            <span class="lang-content lang-mr" data-lang="mr">अधिक वाचा</span>
+                            <span class="lang-content lang-en" data-lang="en">Read More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Update admin table for language
+        function updateAdminTable() {
+            // This would update the admin table headers based on language
+            // In a real implementation, we would update all text in the admin dashboard
+            console.log('Admin table updated for language:', currentLang);
+        }
     </script>
 </body>
 </html>
